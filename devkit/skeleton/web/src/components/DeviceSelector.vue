@@ -29,6 +29,8 @@ interface InfraRow {
   device: DeviceState
 }
 
+const props = defineProps<{ loadList?: () => Promise<DeviceState[]> }>()
+
 const emit = defineEmits<{
   select: [gatewaySn: string, droneSn: string]
   'device-window': [gatewaySn: string, droneSn: string]
@@ -38,6 +40,9 @@ const devices = ref<DeviceState[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
 let pollTimer: ReturnType<typeof setInterval> | null = null
+
+let requestRunning = false
+let disposed = false
 
 const POLL_INTERVAL = 10000
 
@@ -88,13 +93,18 @@ const deviceMarkers = computed<DeviceMarker[]>(() => {
 })
 
 async function loadDevices(): Promise<void> {
+  if (requestRunning || disposed) return
+  requestRunning = true
   try {
-    devices.value = await fetchDevices()
+    const result = await (props.loadList ?? fetchDevices)()
+    if (disposed) return
+    devices.value = result
     error.value = null
   } catch (e: unknown) {
-    error.value = e instanceof Error ? e.message : String(e)
+    if (!disposed) error.value = e instanceof Error ? e.message : String(e)
   } finally {
-    loading.value = false
+    requestRunning = false
+    if (!disposed) loading.value = false
   }
 }
 
@@ -122,6 +132,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  disposed = true
   if (pollTimer !== null) {
     clearInterval(pollTimer)
   }

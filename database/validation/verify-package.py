@@ -24,8 +24,20 @@ def main():
     manifest_path = ROOT / "docs/backend/audit-result.json"
     manifest = json.loads(manifest_path.read_text())
     assert manifest["baseline"] == BASELINE
-    changes = {entry["path"]: entry for entry in manifest["changes"]}
-    assert len(changes) == len(manifest["changes"]), "Duplicate source changes"
+    declared_changes = list(manifest["changes"])
+    frontend_manifest = ROOT / "docs/frontend/source-changes.json"
+    if frontend_manifest.exists():
+        frontend = json.loads(frontend_manifest.read_text())
+        assert frontend["baseline"] == BASELINE
+        for entry in frontend["changes"]:
+            assert entry["path"].startswith("devkit/skeleton/web/")
+            assert entry["reason"] and (ROOT / entry["documentation"]).is_file()
+            source = git("show", entry["source_commit"] + ":" + entry["path"])
+            assert hashlib.sha256(source).hexdigest() == entry["source_sha256"]
+            assert entry["source_content_changed"] == (source != (ROOT / entry["path"]).read_bytes())
+        declared_changes.extend(frontend["changes"])
+    changes = {entry["path"]: entry for entry in declared_changes}
+    assert len(changes) == len(declared_changes), "Duplicate source changes"
     records = git("ls-tree", "-rz", BASELINE, "--", "devkit").split(b"\0")
     originals = {}
     for record in filter(None, records):
@@ -95,7 +107,10 @@ def main():
             assert "'" + model + "'" in sql, (engine, model)
     reader = ROOT / "devkit/skeleton/feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SuperDockTaskAirports.java"
     assert set(re.findall(r"3-881[0-9]+-0", reader.read_text())) == set(models.values())
-    print("PASS 3 TAS mappings: original bytes, exact fields, SQL and backend model alignment")
+    frontend_reader = ROOT / "devkit/skeleton/web/src/api/dockDevices.ts"
+    if frontend_reader.exists():
+        assert set(re.findall(r"3-881[0-9]+-0", frontend_reader.read_text())) == set(models.values())
+    print("PASS 3 TAS mappings: original bytes, exact fields, SQL/backend/frontend model alignment")
 
     markdown = [ROOT / name for name in ["README.md", "AGENTS.md", "CLAUDE.md"]]
     markdown += sorted((ROOT / "database").rglob("*.md"))

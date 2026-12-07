@@ -6,12 +6,12 @@
 |---|---|
 | [imported-files.json](imported-files.json) | 15份SQL原始/当前哈希及修改性质；6份仅清理注释，9份原样 |
 | [persistence-comparison.json](persistence-comparison.json) | v1.1.0七个持久化文件与之前审核版的来源对照 |
-| [verify-package.py](verify-package.py) | 只读校验原始devkit及当前8处后端变化、SQL来源和非注释内容、索引、文档、三TAS映射和隔离结果 |
+| [verify-package.py](verify-package.py) | 只读校验原始devkit及当前已声明的后端与前端变化、SQL来源和非注释内容、索引、文档、三TAS映射和隔离结果 |
 | [run-isolated.py](run-isolated.py) | 仅本机Unix Docker、无网络/无宿主端口、tmpfs临时数据库；不支持外部DSN，不自动拉镜像 |
 | [result.json](result.json) | 本次18项检查、镜像ID、SQL/原DDL哈希与清理结果 |
 | readme.md | 本目录入口与测试边界 |
 
-从仓库根运行 `python3 database/validation/verify-package.py`。校验器适配当前[后端审计清单](../../docs/backend/audit-result.json)，没有导入旧分支170项源码变化白名单；未声明的原始源码/模式变化、额外devkit文件、源SQL不匹配或未解释的语句变化均失败。
+从仓库根运行 `python3 database/validation/verify-package.py`。校验器同时核对[后端审计清单](../../docs/backend/audit-result.json)与[前端清单](../../docs/frontend/source-changes.json)，没有导入旧分支170项源码变化白名单；未声明的原始源码/模式变化、额外devkit文件、源SQL不匹配或未解释的语句变化均失败。
 
 SQL行为变动后先扩展来源与针对性检查，再运行 `python3 database/validation/run-isolated.py`。需预先具备本机mysql:8.0.35及postgres:15镜像；失败的重跑会先移除旧result，避免旧成功覆盖失败状态。
 

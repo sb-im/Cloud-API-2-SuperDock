@@ -21,6 +21,7 @@ import { ensureFH2Init } from '@/composables/useFH2'
 import { useSDKLoader } from '@/composables/useSDKLoader'
 import SDKLoadingMask from '@/components/SDKLoadingMask.vue'
 import DeviceSelector from '@/components/DeviceSelector.vue'
+import { fetchDockDevices } from '@/api/dockDevices'
 import type { DeviceWindowInstance } from '@/types/fh2'
 
 const route = useRoute()
@@ -199,6 +200,7 @@ onUnmounted(() => {
       <!-- 设备选择器覆盖层：未打开小窗时遮住 SDK 容器 -->
       <div v-if="!showDeviceWindow" class="dw-selector-cover">
         <DeviceSelector
+          :load-list="fetchDockDevices"
           @select="handleDeviceSelect"
           @device-window="handleDeviceWindow"
         />

@@ -14,14 +14,10 @@
  * limitations under the License.
  */
 
-import { authFetch } from '@/api/auth'
-import { API_BASE } from './baseUrl'
+import { fetchDockDevices } from './dockDevices'
 import { getRuntimeConfig } from '@/utils/runtimeConfig'
 import { buildDeviceGroups } from '@/utils/deviceGroup'
 import type { LiveDeviceInfo } from '@/types/liveStream'
-import type { DeviceState } from '@/types/api'
-
-const DEVICES_BASE = `${API_BASE}/api/v1/devices`
 
 function isMockEnabled(): boolean {
   return getRuntimeConfig('MOCK_ENABLED') === 'true'
@@ -60,13 +56,7 @@ export async function fetchOnlineDevices(): Promise<LiveDeviceInfo[]> {
     return MOCK_DEVICES
   }
 
-  const res = await authFetch(DEVICES_BASE)
-  if (!res.ok) {
-    throw new Error(`获取在线设备列表失败: ${res.status}`)
-  }
-
-  const data = await res.json() as DeviceState[]
-
+  const data = await fetchDockDevices()
   return buildDeviceGroups(data)
     .map((group): LiveDeviceInfo | null => {
       const dock = group.dock

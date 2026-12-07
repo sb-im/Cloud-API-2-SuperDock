@@ -16,13 +16,13 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { fetchOnlineDevices } from './liveStream'
-import { authFetch } from '@/api/auth'
+import { authFetch, getToken } from '@/api/auth'
 import { getRuntimeConfig } from '@/utils/runtimeConfig'
 import type { DeviceState } from '@/types/api'
 
 vi.mock('@/api/auth', async importOriginal => {
   const actual = await importOriginal<typeof import('@/api/auth')>()
-  return { ...actual, authFetch: vi.fn() }
+  return { ...actual, authFetch: vi.fn(), getToken: vi.fn() }
 })
 
 vi.mock('@/utils/runtimeConfig', () => ({
@@ -58,6 +58,7 @@ describe('fetchOnlineDevices', () => {
     vi.clearAllMocks()
     // 关闭 mock 模式，走真实解析分支
     getRuntimeConfigMock.mockReturnValue('false')
+    vi.mocked(getToken).mockReturnValue(null)
   })
 
   it('shouldUseDockOwnSn_when340BaseStationTopology', async () => {
@@ -148,6 +149,31 @@ describe('fetchOnlineDevices', () => {
   it('shouldThrow_whenResponseNotOk', async () => {
     authFetchMock.mockResolvedValue({ ok: false, status: 500 } as Response)
 
-    await expect(fetchOnlineDevices()).rejects.toThrow('获取在线设备列表失败: 500')
+    await expect(fetchOnlineDevices()).rejects.toThrow('fetchDevices failed: 500')
+  })
+})
+
+
+describe('supplemented live device discovery', () => {
+  it('includes an online 88105 airport and its drone without initiating a live stream', async () => {
+    getRuntimeConfigMock.mockReturnValue('false')
+    authFetchMock.mockResolvedValue(okJson([]))
+    vi.mocked(getToken).mockReturnValue('synthetic-token')
+    const topologyFetch = vi.fn(async (url: URL) => {
+      const model = url.searchParams.get('model_key')
+      const list = model === '3-88105-0' ? [{ device_sn: 'fixture-airport', online_status: 1,
+        model_info: { model_key: model, class: 'airport', name: 'Fixture M400' },
+        sub_devices: [{ device_sn: 'fixture-drone', online_status: 1,
+          model_info: { model_key: '0-103-0', class: 'drone', name: 'M400' } }],
+      }] : []
+      return okJson({ code: 0, data: { list, pagination: { page_num: 1, page_size: 100, total: list.length } } })
+    })
+    vi.stubGlobal('fetch', topologyFetch)
+    try {
+      const result = await fetchOnlineDevices()
+      expect(result).toEqual([{ name: 'Fixture M400', baseStation: undefined,
+        dock: { sn: 'fixture-airport', model: '3-88105-0' }, drone: { sn: 'fixture-drone', model: '0-103-0' } }])
+      expect(topologyFetch).toHaveBeenCalledTimes(3)
+    } finally { vi.unstubAllGlobals() }
   })
 })

@@ -1,0 +1,104 @@
+{
+  "baseline": "50089b1dc18e5e22f04291b25dcf7e869ed7371e",
+  "changes": [
+    {
+      "path": "devkit/skeleton/web/src/api/dockDevices.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "6a840741a5c2f639f2b348116b2d4762df0eda33bcd2d207998736a87708c413",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "92895dfcf524c9f16dd4165ba3f0fd2053ca237ba7f1f5aca1246ecb8e275037",
+      "source_content_changed": true,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/dockDevices.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "4b20302fbb08a1d4dfcb07388301d6c1ee625749ca123713c805ad148bd9153e",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "7e4a5c555fe796b570ba06d41059018dada0871f7246b71a1871561c9b61aefb",
+      "source_content_changed": true,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/liveStream.test.ts",
+      "baseline_blob": "fc478f082d5c32662e395d6edaef49531a87b692",
+      "mode": "100644",
+      "current_sha256": "6ea235e61edc43bdea7eb23f31c8af12b209350300d1636f1773907222da7eca",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "6ea235e61edc43bdea7eb23f31c8af12b209350300d1636f1773907222da7eca",
+      "source_content_changed": false,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/liveStream.ts",
+      "baseline_blob": "a758bcc733d6358ebc3eb6e3e6ece395b829aa6b",
+      "mode": "100644",
+      "current_sha256": "db6f92284761d7a029241f5b008243ca27ff92d885ae41a6c6f8ddb1d754e2da",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "db6f92284761d7a029241f5b008243ca27ff92d885ae41a6c6f8ddb1d754e2da",
+      "source_content_changed": false,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/DeviceSelector.test.ts",
+      "baseline_blob": "936102df7e79834377e7abfa8b27d978fbdbec54",
+      "mode": "100644",
+      "current_sha256": "9f1732073c11b3ba1d39af6a4352791dd5ecf9e646925df793545408127bf6b6",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "dc6c12cdec1585c65614ba8593bd740a424756d3bbb4b170f6114fcb5a8d80a1",
+      "source_content_changed": true,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/DeviceSelector.vue",
+      "baseline_blob": "3f5f33623963225cda49b7d83d6df787dc1705fd",
+      "mode": "100644",
+      "current_sha256": "620cdfd70e290432dfd2018262d5bdc71d68c4c4dbca7c997718c4daf5ee64c2",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "dec61109d3fe51ad2b133534b4c4c57ec3cb618f07f21202792a05cd32bb7a49",
+      "source_content_changed": true,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/flight-task/DeviceSelectModal.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "45c91ad9b77f7c157e851a07736e2b001cf761f10605f05f289bfa7a2952a0dd",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "45c91ad9b77f7c157e851a07736e2b001cf761f10605f05f289bfa7a2952a0dd",
+      "source_content_changed": false,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/flight-task/DeviceSelectModal.vue",
+      "baseline_blob": "2885253f8673f9cc5b2b79a71edd4d74ca93e961",
+      "mode": "100644",
+      "current_sha256": "223e8102123597a298f660c4351e16e9142c92b8bfb45ae97858b5b6ed6fd9a5",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "b719de8e652fb8bc2189bbf524cefaaafcd051097fe3ab09a023471cb14bc14f",
+      "source_content_changed": true,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/views/CockpitView.vue",
+      "baseline_blob": "33143b0945887eda1c954ae7252dbcae6e962996",
+      "mode": "100644",
+      "current_sha256": "e81f2ac446dd211cffbfd1b7ed72f8140db7f68121158396a998c26ddb9d7699",
+      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
+      "source_sha256": "e81f2ac446dd211cffbfd1b7ed72f8140db7f68121158396a998c26ddb9d7699",
+      "source_content_changed": false,
+      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
+      "documentation": "docs/frontend/01-device-discovery.md"
+    }
+  ]
+}

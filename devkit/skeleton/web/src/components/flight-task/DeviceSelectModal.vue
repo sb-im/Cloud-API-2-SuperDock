@@ -15,10 +15,10 @@
 -->
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, onUnmounted } from 'vue'
 import { Search, Wifi, WifiOff } from 'lucide-vue-next'
 import type { DeviceState } from '@/types/api'
-import { fetchDevices } from '@/api/devices'
+import { fetchDockDevices } from '@/api/dockDevices'
 import BaseModal from './BaseModal.vue'
 
 const props = defineProps<{
@@ -32,6 +32,8 @@ const emit = defineEmits<{
 
 const devices = ref<DeviceState[]>([])
 const loading = ref(false)
+const loadError = ref('')
+let loadGeneration = 0
 const keyword = ref('')
 const selectedSn = ref<string | null>(null)
 
@@ -46,17 +48,23 @@ const filteredDevices = computed(() => {
 })
 
 async function loadDevices(): Promise<void> {
+  const generation = ++loadGeneration
   loading.value = true
+  loadError.value = ''
+  devices.value = []
+  selectedSn.value = null
   try {
-    devices.value = await fetchDevices()
+    const result = await fetchDockDevices()
+    if (generation === loadGeneration) devices.value = result
   } catch {
-    devices.value = []
+    if (generation === loadGeneration) loadError.value = '设备列表加载失败，请重试'
   } finally {
-    loading.value = false
+    if (generation === loadGeneration) loading.value = false
   }
 }
 
 function onConfirm(): void {
+  if (loading.value || loadError.value) return
   const selected = filteredDevices.value.find(d => d.sn === selectedSn.value)
   if (selected) {
     emit('select', selected.sn, selected.name || selected.sn)
@@ -71,9 +79,12 @@ watch(() => props.visible, (v) => {
   if (v) {
     selectedSn.value = null
     keyword.value = ''
-    loadDevices()
+    void loadDevices()
+  } else {
+    loadGeneration++
   }
-})
+}, { immediate: true })
+onUnmounted(() => { loadGeneration++ })
 </script>
 
 <template>
@@ -97,6 +108,10 @@ watch(() => props.visible, (v) => {
 
     <div class="device-list">
       <div v-if="loading" class="list-loading">加载中...</div>
+      <div v-else-if="loadError" class="list-empty" role="alert">
+        {{ loadError }}
+        <button type="button" @click="loadDevices">重试</button>
+      </div>
       <div v-else-if="filteredDevices.length === 0" class="list-empty">暂无可用设备</div>
       <div
         v-for="dev in filteredDevices"

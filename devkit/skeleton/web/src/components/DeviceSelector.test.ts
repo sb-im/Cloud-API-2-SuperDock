@@ -222,3 +222,36 @@ describe('DeviceSelector 340 拓扑（基站→机场→飞机）设备 SN 显�
     expect(selectEvents?.[0]).toEqual(['DRONE-340', 'DRONE-340'])
   })
 })
+
+
+describe('custom device discovery loader', () => {
+  it('uses the provided loader without replacing the default used by other pages', async () => {
+    const loadList = vi.fn().mockResolvedValue([])
+    const wrapper = mount(DeviceSelector, { props: { loadList }, global: { stubs: { DeviceMap: true } } })
+    await flushPromises()
+    expect(loadList).toHaveBeenCalledTimes(1)
+    wrapper.unmount()
+  })
+  it('does not overlap polling requests and stops polling after unmount', async () => {
+    vi.useFakeTimers()
+    let finish!: (devices: DeviceState[]) => void
+    const loadList = vi.fn().mockReturnValueOnce(new Promise<DeviceState[]>(resolve => { finish = resolve }))
+      .mockResolvedValue([])
+    const wrapper = mount(DeviceSelector, { props: { loadList }, global: { stubs: { DeviceMap: true } } })
+    try {
+      await vi.advanceTimersByTimeAsync(20000)
+      expect(loadList).toHaveBeenCalledTimes(1)
+      finish([])
+      await flushPromises()
+      await vi.advanceTimersByTimeAsync(10000)
+      expect(loadList).toHaveBeenCalledTimes(2)
+      wrapper.unmount()
+      await vi.advanceTimersByTimeAsync(20000)
+      expect(loadList).toHaveBeenCalledTimes(2)
+    } finally {
+      if (wrapper.exists()) wrapper.unmount()
+      vi.useRealTimers()
+    }
+  })
+
+})
