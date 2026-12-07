@@ -29,11 +29,11 @@
     },
     {
       "path": "cockpit/manifest.json",
-      "source_commit": "f47f8b5da563df7873a1f09d06d3a556c2bf8f74",
+      "source_commit": "262d363d9caa9c7d3e409db0f781575eae85c9fa",
       "source_path": "cockpit/manifest.json",
-      "source_sha256": "97e4205c948abaaeeec7506c44df035468efae1e899f6b85117e97e3abde4588",
+      "source_sha256": "882c027dd79ec748243600591d1a5ab3ef99be1b58c0fa166c60e63ab6e34198",
       "source_content_changed": true,
-      "sha256": "cc4b0bc26e8dfa1f28f667e890c524077b222220b28002ed0929bfc0cb4d7170",
+      "sha256": "1e1d5f247a7be2b3e50f9e0fbfc02df6054e13190578eaa521dc8bea8aebaa10",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -43,6 +43,24 @@
       "source_sha256": "8f59f1d139b282b7842df45b0cabd54fb6d81cd4a1107d1812826c054a3f412c",
       "source_content_changed": false,
       "sha256": "8f59f1d139b282b7842df45b0cabd54fb6d81cd4a1107d1812826c054a3f412c",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/patches/live_selection.json",
+      "source_commit": "262d363d9caa9c7d3e409db0f781575eae85c9fa",
+      "source_path": "cockpit/patches/live_selection.json",
+      "source_sha256": "c03879f66e6bffe52fc252206389d07ed65538753a2168bf8905d27c87ccae21",
+      "source_content_changed": false,
+      "sha256": "c03879f66e6bffe52fc252206389d07ed65538753a2168bf8905d27c87ccae21",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/patches/live_selection.py",
+      "source_commit": "262d363d9caa9c7d3e409db0f781575eae85c9fa",
+      "source_path": "cockpit/patches/live_selection.py",
+      "source_sha256": "c6c2cc6827208e1820307c80435991c21244db752972f84207c744e8cd9a518e",
+      "source_content_changed": false,
+      "sha256": "c6c2cc6827208e1820307c80435991c21244db752972f84207c744e8cd9a518e",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -70,6 +88,24 @@
       "source_sha256": "466b52001c5b0eb11b06ae83200976136aa8871d370472effba1b9a4c57960f1",
       "source_content_changed": false,
       "sha256": "466b52001c5b0eb11b06ae83200976136aa8871d370472effba1b9a4c57960f1",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/test-policy.cjs",
+      "source_commit": "262d363d9caa9c7d3e409db0f781575eae85c9fa",
+      "source_path": "cockpit/tests/test-policy.cjs",
+      "source_sha256": "ab4641651bc6b3d9f4b8b12a76fcc99e18fb2d2b3cc92efb62cdbfe0f40c59ba",
+      "source_content_changed": false,
+      "sha256": "ab4641651bc6b3d9f4b8b12a76fcc99e18fb2d2b3cc92efb62cdbfe0f40c59ba",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/test-shared-draft.cjs",
+      "source_commit": "262d363d9caa9c7d3e409db0f781575eae85c9fa",
+      "source_path": "cockpit/tests/test-shared-draft.cjs",
+      "source_sha256": "81088d2237d89b88e9b642c87da85e08e6a55ba1ff86bbc13731cb2dbc431f91",
+      "source_content_changed": false,
+      "sha256": "81088d2237d89b88e9b642c87da85e08e6a55ba1ff86bbc13731cb2dbc431f91",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {

@@ -1,0 +1,26 @@
+[
+  [
+    "=(0,ee.EW)(()=>a.multipleLiveCameraList||[]),c=(0,ee.EW)(()=>s.value.length===u5.Q6&&i.value.length>u5.Q6&&r.value),u=(0,ee.EW)(()=>t.isLiveLoading[th.SG.DronePayload]);function d(){u.value||",
+    "=(0,ee.EW)(()=>a.multipleLiveCameraList||[]),c=(0,ee.EW)(()=>(sdLiveSelectionContext(a)!==null||s.value.length===u5.Q6)&&i.value.length>u5.Q6&&r.value),u=(0,ee.EW)(()=>sdLiveSelectionContext(a)===null&&t.isLiveLoading[th.SG.DronePayload]);function d(){u.value||"
+  ],
+  [
+    ",th.SG.Fpv,th.SG.Assistant,th.SG.Dock];var gp=(0,ee.pM)({name:\"LiveLinkSwitchModal\",components:{OberonButton:",
+    ",th.SG.Fpv,th.SG.Assistant,th.SG.Dock];// Candidate cameras are independent sources; the cockpit currently has two video panes.\nfunction sdLiveSelectionContext(store) {\n  const host=store.host, gateway=(store.parents||[]).find(p=>p.device_sn===store.selectedDeviceSn?.gatewaySn);\n  if(!host||!gateway)return null;\n  const capacity=gateway.thingProperties?.live_capacity||gateway.device_state?.live_capacity;\n  if(!Array.isArray(capacity?.device_list))return null;\n  const device=capacity.device_list.find(d=>d.sn===host.device_sn);\n  const ids=[...new Set((host.camera_list||[]).filter(c=>typeof c.camera_index==='string'&&/^\\d+-\\d+-\\d+$/.test(c.camera_index)&&\n    device?.camera_list?.some(d=>d.camera_index===c.camera_index&&Number(d.coexist_video_number_max)>=1&&d.video_list?.some(v=>typeof v.video_index==='string'&&v.video_index.length))).map(c=>c.camera_index))];\n  const declared=device?.coexist_video_number_max;\n  const max=host.device_online_status&&gateway.device_online_status&&Number.isInteger(declared)&&declared>0&&Number(capacity?.coexist_video_number_max)>=declared?Math.min(2,declared,ids.length):0;\n  return {max,ids};\n}\nfunction sdLiveSelectionMax(store,vendorMax){const c=sdLiveSelectionContext(store);return c?c.max:vendorMax;}\nfunction sdLiveSelectionAllowed(store,selected){const c=sdLiveSelectionContext(store);return c?selected.length>0&&selected.length<=c.max&&new Set(selected).size===selected.length&&selected.every(i=>c.ids.includes(i)):selected.length>0;}\nconst sdLiveSelectionDrafts=new WeakMap();function sdLiveSelectionDraft(store,initial){const local=(0,ee.KR)(initial);const current=()=>{if(!sdLiveSelectionContext(store))return local;let draft=sdLiveSelectionDrafts.get(store);if(!draft){draft=(0,ee.KR)(local.value);sdLiveSelectionDrafts.set(store,draft)}return draft;};return(0,ee.EW)({get:()=>current().value,set:value=>{current().value=value}});}\nvar gp=(0,ee.pM)({name:\"LiveLinkSwitchModal\",components:{OberonButton:"
+  ],
+  [
+    ")(t.camera_index)))),r=(0,ee.EW)(()=>a.multipleLiveCameraList||[]),s=(0,ee.KR)(r.value.map(e=>e.camera_data.camera_index)),c=(0,ee.EW)(()=>a.parents?.filter(e=>!!e.device_online_status).length||1),u=e=>s.value.includes(e.camera_index),d=(0,ee.EW)(()=>s.value.length>0);return(0,ee.wB)(()=>r.value,(e,t)=>{(0",
+    ")(t.camera_index)))),r=(0,ee.EW)(()=>a.multipleLiveCameraList||[]),s=sdLiveSelectionDraft(a,r.value.map(e=>e.camera_data.camera_index)),c=(0,ee.EW)(()=>sdLiveSelectionMax(a,a.parents?.filter(e=>!!e.device_online_status).length||1)),u=e=>s.value.includes(e.camera_index),d=(0,ee.EW)(()=>sdLiveSelectionAllowed(a,s.value));let sdLimit=(0,ee.EW)(()=>sdLiveSelectionContext(a)!==null);return(0,ee.wB)(()=>r.value,(e,t)=>{(0"
+  ],
+  [
+    "t)||(s.value=e.map(e=>e.camera_data.camera_index))}),{cameraList:n,selectCameraList:s,sortCameraList:l,isChecked:u,changeSelectCameraList:",
+    "t)||(s.value=e.map(e=>e.camera_data.camera_index))}),{selectionLimit:c,showSelectionLimit:sdLimit,cameraList:n,selectCameraList:s,sortCameraList:l,isChecked:u,changeSelectCameraList:"
+  ],
+  [
+    "value.length>=c?.value&&!u(e),hasSelection:d,confirmSelection:()=>{var e,t,o;let l,r;i.isFpvAndPayloadChangeV2&&(",
+    "value.length>=c?.value&&!u(e),hasSelection:d,confirmSelection:()=>{if(!sdLiveSelectionAllowed(a,s.value))return;var e,t,o;let l,r;i.isFpvAndPayloadChangeV2&&("
+  ],
+  [
+    ",[\"value\",\"disabled\"]))),128))]),_:1},8,[\"value\",\"onUpdate:value\"])]),(0,ee.Lk)(\"div\",gu,[(0,ee.bF)(c,{",
+    ",[\"value\",\"disabled\"]))),128))]),_:1},8,[\"value\",\"onUpdate:value\"])]),e.showSelectionLimit?(0,ee.Lk)(\"div\",{class:\"live-selection-limit\",style:\"padding:0 12px 8px;font-size:12px;color:var(--text-primary-default)\"},\"已选 \"+e.selectCameraList.length+\" / \"+e.selectionLimit+\" 路\"+(e.selectionLimit===0?\"，等待直播能力就绪\":\"\"),1):(0,ee.Q3)(\"\",!0),(0,ee.Lk)(\"div\",gu,[(0,ee.bF)(c,{"
+  ]
+]

@@ -2,9 +2,10 @@
   "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
   "base_sha256": "6d06c5842cfe561bf94aaac6912af48fb84e029b25419cdaaaf1664399599948",
   "stages": [
-    "assist_phase.py"
+    "assist_phase.py",
+    "live_selection.py"
   ],
-  "expected_script_sha256": "b16b23d67df6179264efe7924ac1910e5adb9bc530edb9926454aa26ed7446df",
+  "expected_script_sha256": "c03aa4f9bff8213c7a97eceabf9fc8fef025c4e34ec05606f2e0d4804bd12b6b",
   "sdk_profile": "uranus-fe:4173880 (independent static baseline; v1.1.0 runtime compatibility requires integration verification)",
   "external_vendor_sha256": "1505248980c263ce756fbbe8e77b92c13c88a2b0cd17944fcab2b6bd9fea1c58"
 }
