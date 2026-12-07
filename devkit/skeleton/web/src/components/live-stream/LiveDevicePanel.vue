@@ -15,9 +15,13 @@
 -->
 
 <script setup lang="ts">
+
 import { ref, onMounted, onUnmounted } from 'vue'
 import type { LiveDeviceInfo } from '@/types/liveStream'
+import DockCameraPositions from './DockCameraPositions.vue'
 import { fetchOnlineDevices } from '@/api/liveStream'
+
+withDefaults(defineProps<{ playingSns?: string[] }>(), { playingSns: () => [] })
 
 const emit = defineEmits<{
   addDevice: [sn: string]
@@ -29,15 +33,25 @@ const POLL_INTERVAL = 10000
 const devices = ref<LiveDeviceInfo[]>([])
 /** 仅首次加载展示 loading，轮询时静默刷新，避免列表每 10s 闪一次 */
 const loading = ref(true)
+const loadFailed = ref(false)
+let fetching = false
+let disposed = false
 const manualSn = ref('')
 let pollTimer: ReturnType<typeof setInterval> | null = null
 
 async function loadDevices(): Promise<void> {
+  if (fetching) return
+  fetching = true
   try {
-    devices.value = await fetchOnlineDevices()
+    const result = await fetchOnlineDevices()
+    if (disposed) return
+    devices.value = result
+    loadFailed.value = false
   } catch {
-    devices.value = []
+    if (disposed) return
+    loadFailed.value = true
   } finally {
+    fetching = false
     loading.value = false
   }
 }
@@ -60,6 +74,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  disposed = true
   if (pollTimer !== null) {
     clearInterval(pollTimer)
   }
@@ -69,28 +84,29 @@ onUnmounted(() => {
 <template>
   <div class="device-panel">
     <div class="device-panel__section">
-      <div class="device-panel__title">添加播放器</div>
+      <div class="device-panel__title">{{ "添加播放器" }}</div>
       <div class="device-panel__input-row">
         <input
           v-model="manualSn"
           type="text"
           class="device-panel__input"
-          placeholder="输入设备 SN"
+          :placeholder="&quot;输入设备 SN&quot;"
           @keydown.enter.prevent="handleManualAdd"
         />
-        <button class="device-panel__add-btn" @click="handleManualAdd">添加</button>
+        <button class="device-panel__add-btn" @click="handleManualAdd">{{ "添加" }}</button>
       </div>
     </div>
 
     <div class="device-panel__section">
       <div class="device-panel__title">
-        在线设备
-        <button class="device-panel__refresh" title="刷新" @click="loadDevices">⟳</button>
+        {{ "在线设备" }}
+        <button class="device-panel__refresh" :title="&quot;刷新&quot;" @click="loadDevices">⟳</button>
       </div>
 
-      <div v-if="loading" class="device-panel__loading">加载中...</div>
-      <div v-else-if="devices.length === 0" class="device-panel__empty">暂无在线设备</div>
-      <div v-else class="device-panel__list">
+      <div v-if="loading" class="device-panel__loading">{{ "加载中..." }}</div>
+      <div v-if="loadFailed" class="device-panel__empty" role="status">{{ "设备列表刷新失败，请重试" }}</div>
+      <div v-if="!loading && !loadFailed && devices.length === 0" class="device-panel__empty">{{ "暂无在线设备" }}</div>
+      <div v-if="devices.length" class="device-panel__list">
         <div
           v-for="device in devices"
           :key="device.dock.sn"
@@ -98,19 +114,21 @@ onUnmounted(() => {
         >
           <div class="device-card__name">{{ device.name }}</div>
           <div class="device-card__row">
-            <span class="device-card__tag">机场</span>
+            <span class="device-card__tag">{{ "机场" }}</span>
             <button class="device-card__btn" @click="handleDeviceClick(device.dock.sn)">
               {{ device.dock.model }} · {{ device.dock.sn }}
             </button>
           </div>
+          <DockCameraPositions v-if="['3-88104-0', '3-88105-0', '3-88106-0'].includes(device.dock.model)"
+            :sn="device.dock.sn" :playing="playingSns.includes(device.dock.sn)" />
           <div v-if="device.baseStation" class="device-card__row">
-            <span class="device-card__tag device-card__tag--base">基站</span>
+            <span class="device-card__tag device-card__tag--base">{{ "基站" }}</span>
             <button class="device-card__btn" @click="handleDeviceClick(device.baseStation.sn)">
               {{ device.baseStation.model }} · {{ device.baseStation.sn }}
             </button>
           </div>
           <div v-if="device.drone" class="device-card__row">
-            <span class="device-card__tag device-card__tag--drone">飞机</span>
+            <span class="device-card__tag device-card__tag--drone">{{ "飞机" }}</span>
             <button class="device-card__btn" @click="handleDeviceClick(device.drone.sn)">
               {{ device.drone.model }} · {{ device.drone.sn }}
             </button>

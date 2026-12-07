@@ -68,6 +68,28 @@
       "documentation": "docs/frontend/03-task-device-location.md"
     },
     {
+      "path": "devkit/skeleton/web/src/api/dockCameraPositions.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "7e74d440f95f47b4cbcd7e340451e75bca99ebfa60c13fafe043891fd876f98c",
+      "source_commit": "b7904e195409892a1c76162ae0921ff04705961a",
+      "source_sha256": "007e88c7f6cf8074a7f00ab8d297b1fe5a05a2b0a9408b6fcf12dba102156e66",
+      "source_content_changed": true,
+      "reason": "Use reported airport camera positions and actual playback state; retain Chinese UI, reject malformed capability data and isolate stale requests. External position proxy remains a deployment prerequisite.",
+      "documentation": "docs/frontend/05-dock-camera-positions.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/dockCameraPositions.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "cdb47ceae21af0468156736e2dac7c2f94f3e50da1441fdbf943905ea7c2c91d",
+      "source_commit": "b7904e195409892a1c76162ae0921ff04705961a",
+      "source_sha256": "72e4ed30c5f2c57e217ebd92cbd37037a4b40fc030b4e3865c751c9843a5c962",
+      "source_content_changed": true,
+      "reason": "Use reported airport camera positions and actual playback state; retain Chinese UI, reject malformed capability data and isolate stale requests. External position proxy remains a deployment prerequisite.",
+      "documentation": "docs/frontend/05-dock-camera-positions.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/api/dockDevices.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -176,6 +198,39 @@
       "source_content_changed": true,
       "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
       "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/live-stream/DockCameraPositions.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "6d78a319f2aa0f0b172ad0918e8ec9476aac03894366431a4a1e7bde47fe3c4a",
+      "source_commit": "b7904e195409892a1c76162ae0921ff04705961a",
+      "source_sha256": "b9dceef705f1d2f5387d788de1288c4017adccbd37d954c015f095fc5535cad6",
+      "source_content_changed": true,
+      "reason": "Use reported airport camera positions and actual playback state; retain Chinese UI, reject malformed capability data and isolate stale requests. External position proxy remains a deployment prerequisite.",
+      "documentation": "docs/frontend/05-dock-camera-positions.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/live-stream/DockCameraPositions.vue",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "beabac4b9e23666dd63023839aa47631691b33b4b447d017a5c418f1703301fb",
+      "source_commit": "b7904e195409892a1c76162ae0921ff04705961a",
+      "source_sha256": "8e578475c8f9fc93229929eada17c35db7beac6473d0febe6d77d0051caa8758",
+      "source_content_changed": true,
+      "reason": "Use reported airport camera positions and actual playback state; retain Chinese UI, reject malformed capability data and isolate stale requests. External position proxy remains a deployment prerequisite.",
+      "documentation": "docs/frontend/05-dock-camera-positions.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/components/live-stream/LiveDevicePanel.vue",
+      "baseline_blob": "a19dd658624482eb0cb620b2669abc00129d353c",
+      "mode": "100644",
+      "current_sha256": "a328c05f59cf4de303518cf61c355fdcea3fda37df15823ceef945351192bf74",
+      "source_commit": "b7904e195409892a1c76162ae0921ff04705961a",
+      "source_sha256": "9959656ca2909225d3b519d1ed95df0ce7e6e0aba14b327b7e7ba4c20f8735ef",
+      "source_content_changed": true,
+      "reason": "Use reported airport camera positions and actual playback state; retain Chinese UI, reject malformed capability data and isolate stale requests. External position proxy remains a deployment prerequisite.",
+      "documentation": "docs/frontend/05-dock-camera-positions.md"
     },
     {
       "path": "devkit/skeleton/web/src/composables/useFH2CockpitAssets.test.ts",
@@ -376,6 +431,17 @@
       "source_content_changed": false,
       "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
       "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/views/LiveStreamView.vue",
+      "baseline_blob": "a0dae6c38fb1bbb10f7f551f00b8f75fe03e47e0",
+      "mode": "100644",
+      "current_sha256": "6aba2115a7ff7b3178d8454b8699abaa9844a13e8c20187cde7fc7b67160325b",
+      "source_commit": "b7904e195409892a1c76162ae0921ff04705961a",
+      "source_sha256": "13a04faa7d32ce00dc33219b979c2bccf05ebbdffdac5f3d16619f3f69175cc5",
+      "source_content_changed": true,
+      "reason": "Use reported airport camera positions and actual playback state; retain Chinese UI, reject malformed capability data and isolate stale requests. External position proxy remains a deployment prerequisite.",
+      "documentation": "docs/frontend/05-dock-camera-positions.md"
     }
   ]
 }

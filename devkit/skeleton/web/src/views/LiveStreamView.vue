@@ -15,6 +15,7 @@
 -->
 
 <script setup lang="ts">
+
 import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
 import type { GridLayoutKey, FillMode, PlayerSlot, PlayerState, LogEntry } from '@/types/liveStream'
 import { LAYOUT_CONFIGS } from '@/components/live-stream/layoutConfig'
@@ -76,13 +77,13 @@ function toPlayerState(raw: unknown): PlayerState {
 
 function handleAddDevice(sn: string): void {
   if (slots.value.some(s => s.sn === sn)) {
-    addLog(sn, 'skip', '设备已在播放列表中')
+    addLog(sn, 'skip', "设备已在播放列表中")
     return
   }
 
   const emptyIndex = slots.value.findIndex(s => s.id === null)
   if (emptyIndex === -1) {
-    addLog(sn, 'skip', '当前布局已满，无空闲槽位')
+    addLog(sn, 'skip', "当前布局已满，无空闲槽位")
     return
   }
 
@@ -95,7 +96,7 @@ function handleAddDevice(sn: string): void {
     error: null,
   }
 
-  addLog(sn, 'create', '播放器已创建')
+  addLog(sn, 'create', "播放器已创建")
 
   if (initialized.value) {
     nextTick(() => {
@@ -153,7 +154,7 @@ function removeSlot(slotId: string): void {
 function handleCloseSlot(index: number): void {
   const slot = slots.value[index]
   if (slot.id) {
-    addLog(slot.sn, 'close', '用户关闭')
+    addLog(slot.sn, 'close', "用户关闭")
     removeSlot(slot.id)
   }
 }
@@ -162,7 +163,7 @@ async function handleInitSDK(): Promise<void> {
   try {
     await initSDK()
     markReady()
-    addLog(null, 'init', 'SDK 初始化成功')
+    addLog(null, 'init', "SDK 初始化成功")
   } catch (e: unknown) {
     markError(e)
     addLog(null, 'init-error', e instanceof Error ? e.message : String(e), true)
@@ -207,7 +208,7 @@ handleInitSDK()
     <aside class="live-stream-view__sidebar">
       <div class="sidebar-section">
         <div class="sidebar-header">
-          <span class="sidebar-header__title">直播大屏</span>
+          <span class="sidebar-header__title">{{ "直播大屏" }}</span>
           <span
             class="sidebar-header__status"
             :class="{
@@ -215,12 +216,12 @@ handleInitSDK()
               'sidebar-header__status--error': status === 'error',
             }"
           >
-            {{ status === 'ready' ? '已就绪' : status === 'loading' ? '初始化中...' : '初始化失败' }}
+            {{ status === 'ready' ? "已就绪" : status === 'loading' ? "初始化中..." : "初始化失败" }}
           </span>
         </div>
         <div v-if="status === 'error'" class="sidebar-error">
           <span class="sidebar-error__text">{{ errorMsg }}</span>
-          <button class="sidebar-error__retry" @click="handleInitSDK">重试</button>
+          <button class="sidebar-error__retry" @click="handleInitSDK">{{ "重试" }}</button>
         </div>
       </div>
 
@@ -234,7 +235,7 @@ handleInitSDK()
 
       <div class="sidebar-divider" />
 
-      <LiveDevicePanel @add-device="handleAddDevice" />
+      <LiveDevicePanel :playing-sns="slots.flatMap(s => s.state === 'playing' && s.sn ? [s.sn] : [])" @add-device="handleAddDevice" />
     </aside>
 
     <main class="live-stream-view__main">
