@@ -24,6 +24,28 @@
       "documentation": "docs/frontend/02-cockpit-entry.md"
     },
     {
+      "path": "devkit/skeleton/web/src/api/deviceLocation.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "8d954191f40e9f9c5dbb0370179658de5467703bdf21fac68a227cf304995e65",
+      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
+      "source_sha256": "a6bd1407a41679c78f0fc93ab3909fbed51245f568837ea53636a0c22269a64a",
+      "source_content_changed": true,
+      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
+      "documentation": "docs/frontend/03-task-device-location.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/deviceLocation.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "c21d89a29b24a076c4f9605f816002883020017d851901e14e88a1ed1b3f1a42",
+      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
+      "source_sha256": "c35e017fcb6275720e8d996b3e88112ff5a155f8b66f0d71ef683b81d4bc583f",
+      "source_content_changed": true,
+      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
+      "documentation": "docs/frontend/03-task-device-location.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/api/dockDevices.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -134,6 +156,28 @@
       "documentation": "docs/frontend/02a-cockpit-entry-cache.md"
     },
     {
+      "path": "devkit/skeleton/web/src/composables/useTaskDeviceLocation.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "40e296bf0361dae3594ae8c1da5386615460e0d00a5b52ba9135cf3c9b1c2ecb",
+      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
+      "source_sha256": "6c48e8b3016d1ce312814d29c40deabdc32f434b2bcca18681b00efe15d5a917",
+      "source_content_changed": true,
+      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
+      "documentation": "docs/frontend/03-task-device-location.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/composables/useTaskDeviceLocation.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "0f1b64e13a72ebad27587ed481bd0037721637cb1a741344bba7ad6d8d6b61ca",
+      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
+      "source_sha256": "e1516669efab6d222cad60db6ddbdaa929e1614d92e7101f1f2ed485a2843197",
+      "source_content_changed": true,
+      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
+      "documentation": "docs/frontend/03-task-device-location.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/router/cockpitNavigation.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -222,6 +266,28 @@
       "source_content_changed": true,
       "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
       "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/views/FlightTaskCreateView.map.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "67816c88a05bd9f5697d801a15e7dee7f20adf16bc9c5c0da8312b682198d912",
+      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
+      "source_sha256": "53b0c778cb22790cab9f30849ca9fee6bcf5f796fcc3fd9c9b2d9c5b9b922531",
+      "source_content_changed": true,
+      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
+      "documentation": "docs/frontend/03-task-device-location.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/views/FlightTaskCreateView.vue",
+      "baseline_blob": "3d640528bb3850be4b7b919c16f115c82b80682f",
+      "mode": "100644",
+      "current_sha256": "c5d6a106556d112f7ddd8aeec3001db11895be71c9576d3f73ca1e789343877e",
+      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
+      "source_sha256": "c5d6a106556d112f7ddd8aeec3001db11895be71c9576d3f73ca1e789343877e",
+      "source_content_changed": false,
+      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
+      "documentation": "docs/frontend/03-task-device-location.md"
     }
   ]
 }

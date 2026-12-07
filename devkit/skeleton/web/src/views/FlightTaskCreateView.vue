@@ -15,11 +15,12 @@
 -->
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, toRef, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
 import { useFlightTaskForm } from '@/composables/useFlightTaskForm'
 import { fetchFlightTaskDetail } from '@/api/flightTask'
+import { useTaskDeviceLocation } from '@/composables/useTaskDeviceLocation'
 import { applyBaseImagery } from '@/utils/cesiumImagery'
 import TaskBasicSection from '@/components/flight-task/TaskBasicSection.vue'
 import WaylineSection from '@/components/flight-task/WaylineSection.vue'
@@ -43,6 +44,42 @@ const detailError = ref<string | null>(null)
 
 const mapContainer = ref<HTMLDivElement | null>(null)
 let viewer: Cesium.Viewer | null = null
+const { position: devicePosition, loading: locationLoading, message: locationMessage, locate } = useTaskDeviceLocation(toRef(form, 'deviceSn'))
+
+function showDevicePosition(): void {
+  if (!viewer || viewer.isDestroyed()) return
+  viewer.camera.cancelFlight()
+  viewer.entities.removeById('selected-task-device')
+  const position = devicePosition.value
+  if (!position) return
+  const { longitude, latitude, height } = position
+  viewer.entities.add({
+    id: 'selected-task-device',
+    position: Cesium.Cartesian3.fromDegrees(longitude, latitude, height),
+    point: { pixelSize: 14, color: Cesium.Color.CYAN, outlineColor: Cesium.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+    label: { text: form.deviceName || form.deviceSn || '', font: '14px sans-serif', fillColor: Cesium.Color.WHITE, showBackground: true, pixelOffset: new Cesium.Cartesian2(0, -28), disableDepthTestDistance: Number.POSITIVE_INFINITY },
+  })
+  focusDevice()
+}
+function focusDevice(): void {
+  if (!viewer || !devicePosition.value) return
+  const { longitude, latitude, height } = devicePosition.value
+  viewer.camera.cancelFlight()
+  viewer.camera.flyTo({
+    destination: Cesium.Cartesian3.fromDegrees(longitude, latitude, Math.max(1000, height + 1000)),
+    orientation: { heading: 0, pitch: -Math.PI / 2, roll: 0 },
+    duration: 0.8,
+  })
+}
+async function locateDevice(): Promise<void> { await locate(); focusDevice() }
+watch(devicePosition, showDevicePosition)
+
+function handleDeviceUpdate(sn: string | null): void {
+  if (sn && sn === form.deviceSn) void locate()
+  else form.deviceSn = sn
+}
+
+
 
 onMounted(() => {
   if (initialTaskUuid) {
@@ -68,6 +105,7 @@ onMounted(() => {
     console.error('[FlightTaskCreate] Cesium Viewer 创建失败（WebGL 不可用？）', err)
     return
   }
+  showDevicePosition()
   applyBaseImagery(viewer).catch((err) => {
     console.error('[FlightTaskCreate] 底图加载失败', err)
   })
@@ -160,7 +198,7 @@ function handleNameUpdate(value: string): void {
             <DeviceSection
               :device-sn="form.deviceSn"
               :device-name="form.deviceName"
-              @update:device-sn="form.deviceSn = $event"
+              @update:device-sn="handleDeviceUpdate"
               @update:device-name="form.deviceName = $event"
             />
             <p v-if="errors.deviceSn" class="field-error">{{ errors.deviceSn }}</p>
@@ -226,6 +264,12 @@ function handleNameUpdate(value: string): void {
       <!-- 右侧地图 -->
       <div class="map-panel">
         <div ref="mapContainer" class="cesium-map" />
+        <div class="map-status-stack">
+          <div v-if="form.deviceSn" class="device-map-status" role="status">
+            <span>{{ locationLoading ? '正在定位设备…' : locationMessage || '设备上报位置' }}</span>
+            <button type="button" :disabled="locationLoading" @click="locateDevice">定位设备</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -366,6 +410,39 @@ function handleNameUpdate(value: string): void {
   min-width: 0;
   position: relative;
 }
+
+.map-status-stack {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.device-map-status {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--app-bg-surface);
+  color: var(--app-text);
+  font-size: 13px;
+}
+.device-map-status button {
+  color: var(--app-primary);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.device-map-status button:disabled { opacity: 0.5; cursor: default; }
 
 .cesium-map {
   width: 100%;
