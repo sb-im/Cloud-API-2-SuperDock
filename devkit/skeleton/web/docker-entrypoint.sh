@@ -18,6 +18,7 @@ window.__FH_CONFIG__ = {
   FH2_ADDRESS: '$(escape_js "${VITE_FH2_ADDRESS:-}")',
   FH2_PORT: '$(escape_js "${VITE_FH2_PORT:-30812}")',
   FH2_ASSET_HOST: '$(escape_js "${VITE_FH2_ASSET_HOST:-}")',
+  FH2_COCKPIT_ASSET_PATH: '$(escape_js "${VITE_FH2_COCKPIT_ASSET_PATH:-/superdock}")',
   FH2_BASE_URL: '$(escape_js "${VITE_FH2_BASE_URL:-}")',
   FH2_WSS_URL: '$(escape_js "${VITE_FH2_WSS_URL:-}")',
   FH2_PRJ_ID: '$(escape_js "${VITE_FH2_PRJ_ID:-}")',

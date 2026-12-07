@@ -22,6 +22,7 @@ import { useSDKLoader } from '@/composables/useSDKLoader'
 import SDKLoadingMask from '@/components/SDKLoadingMask.vue'
 import DeviceSelector from '@/components/DeviceSelector.vue'
 import { fetchDockDevices } from '@/api/dockDevices'
+import { resolveSuperDockCockpit, selectCockpitAssets } from '@/utils/superdockCockpit'
 import type { DeviceWindowInstance } from '@/types/fh2'
 
 const route = useRoute()
@@ -37,6 +38,8 @@ const hasDeviceSelected = computed(() => Boolean(gatewaySn.value))
 
 /** 超时计时器 ID，组件卸载时需清理 */
 let fallbackTimer: ReturnType<typeof setTimeout> | null = null
+let launchSequence = 0
+let modelLookup: AbortController | null = null
 
 function handleDeviceSelect(gateway: string, drone: string): void {
   void router.push({
@@ -52,6 +55,9 @@ function handleBackToSelector(): void {
 }
 
 function destroyCockpit(): void {
+  launchSequence++
+  modelLookup?.abort()
+  modelLookup = null
   try {
     window.FH2?.unsubscribe('cockpit:mounted')
     window.FH2?.unsubscribe('cockpit:drone-take-off')
@@ -66,18 +72,34 @@ async function launchCockpit(): Promise<void> {
     return
   }
 
+  const sequence = ++launchSequence
+  modelLookup?.abort()
+  const lookup = new AbortController()
+  modelLookup = lookup
+  const destination = new URL(route.fullPath, window.location.origin)
+  const selectedGateway = gatewaySn.value
+  const selectedDrone = droneSn.value
+  clearFallbackTimer()
   status.value = 'loading'
   errorMsg.value = ''
 
   try {
+    const profile = await resolveSuperDockCockpit(destination, lookup.signal)
+    if (sequence !== launchSequence) return
+    if (!selectCockpitAssets(profile)) {
+      window.location.assign(destination.href)
+      return
+    }
     await ensureFH2Init()
+    if (sequence !== launchSequence) return
 
     window.FH2.loadCockpit('cockpit-app-container', {
-      gateway_sn: gatewaySn.value,
-      drone_sn:   droneSn.value,
+      gateway_sn: selectedGateway,
+      drone_sn:   selectedDrone,
     })
 
     window.FH2.subscribe('cockpit:mounted', () => {
+      if (sequence !== launchSequence) return
       clearFallbackTimer()
       markReady()
     })
@@ -87,11 +109,14 @@ async function launchCockpit(): Promise<void> {
     })
 
     fallbackTimer = setTimeout(() => {
-      if (status.value === 'loading') { markReady() }
+      if (sequence === launchSequence && status.value === 'loading') { markReady() }
     }, 10000)
   } catch (e: unknown) {
+    if (sequence !== launchSequence) return
     clearFallbackTimer()
     markError(e)
+  } finally {
+    if (modelLookup === lookup) modelLookup = null
   }
 }
 
@@ -244,6 +269,8 @@ onUnmounted(() => {
       切换设备
     </button>
 
+    <button v-if="status === 'error'" class="cockpit-retry" @click="launchCockpit">重试</button>
+
     <!--
       FH2 SDK 官方 DOM 结构：必须预先存在于页面中，SDK 内部通过 getElementById 查找。
       不要修改 id 名称，顺序也需与参考项目保持一致。
@@ -277,6 +304,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.cockpit-retry { margin: 0 40px 20px; padding: 8px 20px; cursor: pointer; }
 /* ── 设备选择页 ── */
 .cockpit-selector-page {
   height: 100%;

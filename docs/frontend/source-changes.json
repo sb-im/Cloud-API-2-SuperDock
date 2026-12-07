@@ -2,6 +2,28 @@
   "baseline": "50089b1dc18e5e22f04291b25dcf7e869ed7371e",
   "changes": [
     {
+      "path": "devkit/skeleton/web/.env.example",
+      "baseline_blob": "5f93f1cdf550e064baf075337eb6b9f3b543c9be",
+      "mode": "100644",
+      "current_sha256": "6f9fb6d82a52d00d1c2a69f7a5d5a687d239714c6cb70e8a3c9647bfa03cb833",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "6f9fb6d82a52d00d1c2a69f7a5d5a687d239714c6cb70e8a3c9647bfa03cb833",
+      "source_content_changed": false,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/docker-entrypoint.sh",
+      "baseline_blob": "a39bb619267b7ab9a62633667458b09fbfe51709",
+      "mode": "100755",
+      "current_sha256": "a40083ba795757425c0d4e763bd1ccc39ab52b3ddd1aa17e98cca20faf7a6d70",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "a40083ba795757425c0d4e763bd1ccc39ab52b3ddd1aa17e98cca20faf7a6d70",
+      "source_content_changed": false,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/api/dockDevices.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -90,15 +112,92 @@
       "documentation": "docs/frontend/01-device-discovery.md"
     },
     {
+      "path": "devkit/skeleton/web/src/composables/useFH2CockpitAssets.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "e66ca06281ca2a71ae108304f3460a021319c65ef8868638df1da20600864cb4",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "7a4251b1e81d82f5138dc8e99a0d801710082498553f44437f28a8fd6b64be0d",
+      "source_content_changed": true,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/composables/useFH2Config.ts",
+      "baseline_blob": "07913cbbd89dcc1171fe9c9394646ccabece259a",
+      "mode": "100644",
+      "current_sha256": "04c7558f777b15f53f43b4c135a81ae06df6a72c6a6150f228ac8b474b0f5e63",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "64b536946e5022ff17bdf5e9654fa1220fafe47240306991acecc1f5fd93dfb4",
+      "source_content_changed": true,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/router/cockpitNavigation.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "45f2f72789a4d40ee4ec25dc34fa6c1ba9fc34335815ec9870f0133e28959fd5",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "45f2f72789a4d40ee4ec25dc34fa6c1ba9fc34335815ec9870f0133e28959fd5",
+      "source_content_changed": false,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/router/index.ts",
+      "baseline_blob": "2cbf519d4461cb83ba518eb898722b6dd3e5c278",
+      "mode": "100644",
+      "current_sha256": "d39b80a04eccb2eb3932f9f1694b51cc4b9fdfbe45daef560c16029692b4659e",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "d39b80a04eccb2eb3932f9f1694b51cc4b9fdfbe45daef560c16029692b4659e",
+      "source_content_changed": false,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/utils/superdockCockpit.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "59acf2635287d10656e2c695a690b01f246bc120ea2bdc0439e0dd13ac901215",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "18bd559d554eb63219c1f92e83b7f61a05bf724bb54523013b7af9e2bff0a9e4",
+      "source_content_changed": true,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/utils/superdockCockpit.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "1cb878f84c255ab3bf05634d15be0a01708a50b6372e20a5c1b92c638a76cfce",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "cd6d58db461fa548063c5fa3165d7cef5b2379b1c845a6de691494402178bd45",
+      "source_content_changed": true,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/views/CockpitView.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "47e03e7e429b3455de72159b659c000f0d9929f5de7b492b4eaeffb5467f6911",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "f8e3533d1a48a11d4cc8587628a08383d212fed040e2daa4e1eedadc2e14e1a7",
+      "source_content_changed": true,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/views/CockpitView.vue",
       "baseline_blob": "33143b0945887eda1c954ae7252dbcae6e962996",
       "mode": "100644",
-      "current_sha256": "e81f2ac446dd211cffbfd1b7ed72f8140db7f68121158396a998c26ddb9d7699",
-      "source_commit": "9a7ad8199163d042444d7bebbb06a03af49098c6",
-      "source_sha256": "e81f2ac446dd211cffbfd1b7ed72f8140db7f68121158396a998c26ddb9d7699",
-      "source_content_changed": false,
-      "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
-      "documentation": "docs/frontend/01-device-discovery.md"
+      "current_sha256": "eb293e4aceeb0f4469de6b97759e921d0a5380f2bbedcdcddf6c953627ac2c60",
+      "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
+      "source_sha256": "aa65055d46ccb1feb6189431e11b03ce1c7c4f360cb4ca3436369ba84204f281",
+      "source_content_changed": true,
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
+      "documentation": "docs/frontend/02-cockpit-entry.md"
     }
   ]
 }

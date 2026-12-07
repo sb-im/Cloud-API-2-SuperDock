@@ -16,6 +16,7 @@
 
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { getRuntimeConfig } from '@/utils/runtimeConfig'
+import { superDockDocument } from '@/utils/superdockCockpit'
 import DashboardView     from '@/views/DashboardView.vue'
 import DeviceManagerView from '@/views/DeviceManagerView.vue'
 import CockpitView       from '@/views/CockpitView.vue'
@@ -93,4 +94,13 @@ router.beforeEach((to) => {
 
   // 未登录：根路径展示引导着陆页，其余受保护路由统一跳转 /welcome
   return { path: '/welcome' }
+})
+
+router.beforeResolve(to => {
+  const destination = new URL(router.resolve(to).href, window.location.origin)
+  if (superDockDocument && destination.pathname !== '/cockpit') {
+    if (window.location.href === destination.href) window.location.reload()
+    else window.location.assign(destination.href)
+    return false
+  }
 })

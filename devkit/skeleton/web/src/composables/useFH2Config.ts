@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { superDockDocument, lockCockpitAssets } from '@/utils/superdockCockpit'
 import { getRuntimeConfig } from '@/utils/runtimeConfig'
 
 /** FH2 通知推送 WebSocket 路径（相对于 FH2 网关根） */
@@ -72,6 +73,15 @@ export interface FH2ConfigResult {
   sdkAuthValue: string
 }
 
+/** Adapted resources use a deployment-configured same-origin path, never a device identifier. */
+function cockpitAssetAddress(): string {
+  const path = (getRuntimeConfig('FH2_COCKPIT_ASSET_PATH', '/superdock').trim() || '/superdock').replace(/\/+$/, '')
+  if (!/^\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+$/.test(path)) {
+    throw new Error('FH2_COCKPIT_ASSET_PATH 必须是同源绝对路径，仅含字母、数字、下划线或连字符')
+  }
+  return window.location.origin + path
+}
+
 /**
  * 读取 FH2 SDK 服务器地址与凭据。
  * 优先从运行时配置读取（容器环境变量注入），fallback 到 import.meta.env（本地开发）。
@@ -97,7 +107,9 @@ export function useFH2Config(): FH2ConfigResult {
 
   // assetHost 与 baseUrl 默认直连 FH2，可分别用 FH2_ASSET_HOST / FH2_BASE_URL 覆盖为
   // 同源反代前缀（骨架 nginx 反代），使浏览器只与自身源通信，规避 FH2 无 CORS 头的跨域拦截。
-  const address = getRuntimeConfig('FH2_ASSET_HOST') || rawAddress
+  const address = superDockDocument
+    ? cockpitAssetAddress()
+    : getRuntimeConfig('FH2_ASSET_HOST') || rawAddress
   const baseUrl = getRuntimeConfig('FH2_BASE_URL') || `${rawAddress}:${port}`
 
   // wss 默认从 baseUrl 推导（协议随 https 切 wss、保留同源反代前缀），
@@ -105,6 +117,7 @@ export function useFH2Config(): FH2ConfigResult {
   const explicitWss = getRuntimeConfig('FH2_WSS_URL')
   const wssUrl = explicitWss || toWebSocketUrl(baseUrl, NOTIFICATION_WS_PATH)
 
+  lockCockpitAssets()
   return {
     address,
     port,
