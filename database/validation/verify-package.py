@@ -5,6 +5,7 @@ import json
 import re
 import stat
 import subprocess
+import sys
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -72,6 +73,8 @@ def main():
     for name, entry in changes.items():
         assert hashlib.sha256(git("show", ":" + name)).hexdigest() == entry["current_sha256"], f"Staged bytes differ: {name}"
     print(f"PASS {len(originals)} baseline files and {len(changes)} documented source changes: contents, modes and index")
+    if (ROOT / "cockpit/source-changes.json").exists():
+        subprocess.run([sys.executable, str(ROOT / "tools/verify-cockpit.py")], check=True)
 
     entries = json.loads((ROOT / "database/validation/imported-files.json").read_text())
     for entry in entries:

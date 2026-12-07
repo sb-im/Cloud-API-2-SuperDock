@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "path": "cockpit/base/index.html",
+      "source_commit": "301be531033bc19e7c9daec267dcca67b1404a09",
+      "source_path": "cockpit/base/index.html",
+      "source_sha256": "cb078d0365482416f49507171bec889af173e5902e6388dd97380b5b6290afdb",
+      "source_content_changed": false,
+      "sha256": "cb078d0365482416f49507171bec889af173e5902e6388dd97380b5b6290afdb",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/base/index.js",
+      "source_commit": "301be531033bc19e7c9daec267dcca67b1404a09",
+      "source_path": "cockpit/base/index.js",
+      "source_sha256": "6d06c5842cfe561bf94aaac6912af48fb84e029b25419cdaaaf1664399599948",
+      "source_content_changed": false,
+      "sha256": "6d06c5842cfe561bf94aaac6912af48fb84e029b25419cdaaaf1664399599948",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/manifest.json",
+      "source_commit": "301be531033bc19e7c9daec267dcca67b1404a09",
+      "source_path": "cockpit/manifest.json",
+      "source_sha256": "a48d9cca80ca4c33d4620169556d57269f7584f2664edbdbc6e47c90fba02cef",
+      "source_content_changed": true,
+      "sha256": "4cfc003d3b775f9442af7ee48b8df8a08e526601bcd74bcf8653b3f622ae857b",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "tools/build-cockpit.py",
+      "source_commit": "70e898940dcd6f6d68218271349d6c7ef24e4f67",
+      "source_path": "tools/build-cockpit.py",
+      "source_sha256": "e4ca81fecf6494054ce76872001002345c524c3036c41d3b761bf9db349daddd",
+      "source_content_changed": false,
+      "sha256": "e4ca81fecf6494054ce76872001002345c524c3036c41d3b761bf9db349daddd",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "tools/verify-cockpit.py",
+      "origin": "new-review-work",
+      "sha256": "cf15703b677c475cdd53d06087e452b7204478def1a9b77d56ad12c8251843ea",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    }
+  ]
+}
