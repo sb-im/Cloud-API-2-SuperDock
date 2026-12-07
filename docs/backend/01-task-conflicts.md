@@ -6,13 +6,13 @@
 
 例如开始时间为 1000 秒、无显式结束时间、时长为 -300 秒，原版算出 800 秒；修复后按未知时长处理，加原有 100 秒准备时间得到 1100 秒。正常时长与有效显式结束时间的优先级保持不变。
 
-## 本次增量与来源
+## 首笔增量与来源
 
 只修改 dashboard 下 `spi/FlightTaskConflicts.java` 及对应测试。NaN、负值（含负无穷）按 0 秒处理；正无穷、超长时长限制到 86400 秒；普通正数仍截断小数秒。相加溢出时饱和到 Long.MAX_VALUE。24 小时是异常输入上界，不是实际飞行续航承诺。
 
 两文件直接来源于此前单独审核的 `ac9484ecd652adc9128262cfbe83b46bf506066e`，本轮按字节复核一致。此前来源记录指向 DJI 后续修复 `fd679f89301295e3c2085a90dac1d5750cfa563d`；其官方核验是历史证据，本轮未重新访问上游，也没有导入该提交的其他文件。该修复是通用后端修复，不是 SuperDock 型号适配。
 
-| 文件 | v1.1.0 原始 Git blob | 本次 SHA256 |
+| 文件 | v1.1.0 原始 Git blob | 首笔提交 SHA256 |
 |---|---|---|
 | FlightTaskConflicts.java | `ef7d3f6d55fa831aeb5c510c1bcdf03d5237a500` | `5d90b339414efcb65e4c0c9aefc5b26568a9ea5c90eaf7f7c052850a48a6fdf5` |
 | FlightTaskConflictsTest.java | `041d2a53821a9ca9f91c6e424338a9ae4fe708a3` | `41210479050a55735524a903b554a2baa1a49c4972e84ca2e43ffe841b2f79c0` |
@@ -40,3 +40,5 @@ mvn -B -o -f devkit/skeleton/pom.xml -pl feature/feature-dashboard -am -Dtest=Fl
 撤销本提交可恢复原行为及移除本次说明；若后续说明已引用此记录，应保留必要历史并仅反向修改两处源码。本次没有数据库或部署状态需要回滚。
 
 [返回迁移清单](../README.md)
+
+后续后端审计发现原注释把正无穷描述为0秒，与实现和已有测试不符；现已仅修正该注释及“不取整”的措辞，运行逻辑不变。上表保留首笔来源快照，当前文件哈希见 [审计清单](audit-result.json)。

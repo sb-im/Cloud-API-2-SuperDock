@@ -151,11 +151,11 @@ public final class FlightTaskConflicts {
      * 只会让边界相邻的任务被多算入冲突、不会漏判，故不做对齐。
      *
      * <p><b>不可信输入</b>：{@code waylineDuration} 可能来自请求体或平台返回值，取值不受本服务控制。
-     * 因此先经 {@link #sanitizeWaylineDurationSeconds(double)} 归一化再参与运算：非有限值与负数
-     * 一律按「未知」处理（0 秒），超过 {@value #MAX_WAYLINE_DURATION_SECONDS} 秒的值钳制到上界，
+     * 因此先经 {@link #sanitizeWaylineDurationSeconds(double)} 归一化再参与运算：NaN、负数与负无穷
+     * 按「未知」处理（0 秒）；正无穷及超过 {@value #MAX_WAYLINE_DURATION_SECONDS} 秒的值钳制到上界，
      * 避免 {@code double → long} 窄化转换在 {@code NaN} / {@code ±Infinity} / 超大值上产生
      * 无意义的窗口（如 {@code +Infinity} 直接转成 {@link Long#MAX_VALUE} 后与开始时间相加溢出）。
-     * 对合法的非负有限值，归一化不做任何取整，仍保持与平台一致的截断语义。
+     * 对上界内的非负有限值，仍保持与平台一致的截断语义，不进行四舍五入。
      *
      * <p>末端的时长累加采用饱和加法，{@code beginAt} 过大时把结束时间钳到
      * {@link Long#MAX_VALUE} 而不是回绕成负数。

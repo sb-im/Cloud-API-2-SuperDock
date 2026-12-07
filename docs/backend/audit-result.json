@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Hong_Kong",
+  "baseline": "50089b1dc18e5e22f04291b25dcf7e869ed7371e",
+  "old_package_reference": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+  "previous_review_reference": "70e898940dcd6f6d68218271349d6c7ef24e4f67",
+  "scope": "Previous backend changes: full file inventory and changed-code review; not a full upstream security audit or live deployment validation",
+  "baseline_devkit_files": 771,
+  "unchanged_baseline_files": 766,
+  "added_devkit_files": 3,
+  "changes": [
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/FlightTaskConflicts.java",
+      "baseline_blob": "ef7d3f6d55fa831aeb5c510c1bcdf03d5237a500",
+      "current_sha256": "0e695b96fb579de18a824cf7dfb8795401a8ccd1f767b07ac1d409c9014c999d",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SdkDashboardAutoConfiguration.java",
+      "baseline_blob": "a2a222ca5fca2df2e8d25a8f1682b8525939766d",
+      "current_sha256": "eef3acb44b75d2d69ae8577976fb9893fbb99096b6429cab1cc1f6b76a212bce",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SdkFlightTaskQueryService.java",
+      "baseline_blob": "911fe9ca5331a837fba5032e17f70c67261a6443",
+      "current_sha256": "f400ec20a238978899a6685c99dae455ff62d5b34b38bf0383bc23d003445612",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SuperDockTaskAirports.java",
+      "baseline_blob": null,
+      "current_sha256": "999b411754444d8b69c6a3ce0714a9b54695b1fe15a0aae50e7f1ed2f9c60bea",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/test/java/com/dji/fh/feature/dashboard/spi/FlightTaskConflictsTest.java",
+      "baseline_blob": "041d2a53821a9ca9f91c6e424338a9ae4fe708a3",
+      "current_sha256": "41210479050a55735524a903b554a2baa1a49c4972e84ca2e43ffe841b2f79c0",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/test/java/com/dji/fh/feature/dashboard/spi/sdk/SdkDashboardAutoConfigurationTest.java",
+      "baseline_blob": null,
+      "current_sha256": "9eaa9611b4cb5faffe6f245cca24df0215318319fe5a5e95be4fa9237cd68bd3",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/test/java/com/dji/fh/feature/dashboard/spi/sdk/SdkFlightTaskQueryServiceTest.java",
+      "baseline_blob": "a67e89e8e9049b6a40d975b49e516ba9b38cdcf4",
+      "current_sha256": "e46901e5fc88c8c143c7b32cb391b5f562e9b4b820d5f4ed556e44631394ade0",
+      "mode": "100644"
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-dashboard/src/test/java/com/dji/fh/feature/dashboard/spi/sdk/SuperDockTaskAirportsTest.java",
+      "baseline_blob": null,
+      "current_sha256": "a853c75a69972e79582106e6f8cf7d40b33063acaf362933b3407f740179ce04",
+      "mode": "100644"
+    }
+  ],
+  "old_package_java_changes": [
+    {
+      "path": "feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/FlightTaskConflicts.java",
+      "status": "modified"
+    },
+    {
+      "path": "feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SdkDashboardAutoConfiguration.java",
+      "status": "modified"
+    },
+    {
+      "path": "feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SdkFlightTaskQueryService.java",
+      "status": "modified"
+    },
+    {
+      "path": "feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SuperDockTaskAirports.java",
+      "status": "added"
+    },
+    {
+      "path": "feature/feature-dashboard/src/test/java/com/dji/fh/feature/dashboard/spi/FlightTaskConflictsTest.java",
+      "status": "modified"
+    }
+  ],
+  "tests": {
+    "kernel/kernel-spi": {
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "feature/feature-device": {
+      "tests": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "feature/feature-user": {
+      "tests": 99,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "feature/feature-dashboard": {
+      "tests": 303,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "sdk_real_package": {
+    "status": "passed",
+    "reactor_projects": 15,
+    "tests_skipped": true
+  },
+  "limitations": [
+    "Topology feature defaults to disabled; explicit configuration required",
+    "Database and TAS migration remain pending on this branch",
+    "No production API, workspace isolation, real-device or live binary comparison in this round",
+    "Inherited task pagination/failure fallback and concurrent conflict-check behavior unchanged"
+  ]
+}
