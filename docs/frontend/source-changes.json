@@ -24,6 +24,28 @@
       "documentation": "docs/frontend/02-cockpit-entry.md"
     },
     {
+      "path": "devkit/skeleton/web/package-lock.json",
+      "baseline_blob": "d98145edc3bd3414a41b330817afba31e6d582dd",
+      "mode": "100644",
+      "current_sha256": "2b2c64f08e8f9fcdc2eb8f95ba8263f560fbf30b22d115bf198ab1031df67c93",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "2b2c64f08e8f9fcdc2eb8f95ba8263f560fbf30b22d115bf198ab1031df67c93",
+      "source_content_changed": false,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
+      "path": "devkit/skeleton/web/package.json",
+      "baseline_blob": "212edce12ebf22da53e1e94c31f94d948018ef7d",
+      "mode": "100644",
+      "current_sha256": "d8ba7f0a3165398dc0e5b52b8dee33d20669eaca523c3c5821b1372f19bc6406",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "d8ba7f0a3165398dc0e5b52b8dee33d20669eaca523c3c5821b1372f19bc6406",
+      "source_content_changed": false,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/api/deviceLocation.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -88,6 +110,28 @@
       "source_content_changed": false,
       "reason": "Unified real-model airport discovery and selector regression; stricter page/deadline/lifecycle checks where applicable.",
       "documentation": "docs/frontend/01-device-discovery.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/waylinePreview.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "b1009ca2002dc07ec8d804d2910e230d4f2f32219f0c3ad122a3e7231f2c1a01",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "b38667a26bb1b02add8a0a65dd0680ad838d8e1887ec281c52a662f94eebf4d6",
+      "source_content_changed": true,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/api/waylinePreview.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "3b81dc89434e8b7f7b8757a2cabadcfdb2a0925d7955eaaf4f38eaebe7900664",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "926d37a7d1089ec8dc30fdabcbb28d1c477619781e35a6c141dacfd4b66af88e",
+      "source_content_changed": true,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
     },
     {
       "path": "devkit/skeleton/web/src/components/DeviceSelector.test.ts",
@@ -178,6 +222,28 @@
       "documentation": "docs/frontend/03-task-device-location.md"
     },
     {
+      "path": "devkit/skeleton/web/src/composables/useTaskWaylinePreview.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "1ccea828fd6e4e2f18a47e4cc27401471a3717156bacceef272d442a85456d5e",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "e350b8b42a10bd81444e134e2de5a6ad1775c9a26761ae98381758ea78d3fe60",
+      "source_content_changed": true,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/composables/useTaskWaylinePreview.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "8b9cc7ce9f10ff0b3e9e3357b88561aa0439c5df1c6173e2381bfe98c586506b",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "60f5d20085d6dec8e87141bc0ed1e0f44ca44c29e800fef6917de43b8b66f009",
+      "source_content_changed": true,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/router/cockpitNavigation.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -246,6 +312,28 @@
       "documentation": "docs/frontend/02-cockpit-entry.md"
     },
     {
+      "path": "devkit/skeleton/web/src/utils/waylinePreview.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "cf5ad45bb555c78efb99ebddab25618b318ac08b303b14ab4b3e9737ec8ef020",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "85d5a09fa9cf94be3f72cb4f911535081629dbb4871f31aa3072ad43fd3d956e",
+      "source_content_changed": true,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/utils/waylinePreview.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "095896f4ced14fee1ba1e4e94a7839e3146ed653ab92ab478f1438c384aada77",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "e73605819a62bcea18e4f67c4b3602d304fcf31b3de2eb35a726dfc789c9e794",
+      "source_content_changed": true,
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
+    },
+    {
       "path": "devkit/skeleton/web/src/views/CockpitView.test.ts",
       "baseline_blob": null,
       "mode": "100644",
@@ -271,23 +359,23 @@
       "path": "devkit/skeleton/web/src/views/FlightTaskCreateView.map.test.ts",
       "baseline_blob": null,
       "mode": "100644",
-      "current_sha256": "67816c88a05bd9f5697d801a15e7dee7f20adf16bc9c5c0da8312b682198d912",
-      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
-      "source_sha256": "53b0c778cb22790cab9f30849ca9fee6bcf5f796fcc3fd9c9b2d9c5b9b922531",
+      "current_sha256": "3a6ae48727a4067e89ca145d1f1de5186e98c374453c6a2505e279ca359645bb",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "278ee86415bd38406e71a228bb182e94a77938f45e319f2b82904b66f67aa4d7",
       "source_content_changed": true,
-      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
-      "documentation": "docs/frontend/03-task-device-location.md"
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
     },
     {
       "path": "devkit/skeleton/web/src/views/FlightTaskCreateView.vue",
       "baseline_blob": "3d640528bb3850be4b7b919c16f115c82b80682f",
       "mode": "100644",
-      "current_sha256": "c5d6a106556d112f7ddd8aeec3001db11895be71c9576d3f73ca1e789343877e",
-      "source_commit": "1bf4a1bd0abfc50c807ffc3e0915b11800debbf3",
-      "source_sha256": "c5d6a106556d112f7ddd8aeec3001db11895be71c9576d3f73ca1e789343877e",
+      "current_sha256": "6320c763b089d4600303b805d2732dfe57926a973970057f22335e3fd1ac8530",
+      "source_commit": "13c2f10e2598ee3bd1b8bb03502637c1fe072aab",
+      "source_sha256": "6320c763b089d4600303b805d2732dfe57926a973970057f22335e3fd1ac8530",
       "source_content_changed": false,
-      "reason": "Locate the selected airport using its own reported coordinates; validate pagination and cancel stale requests within one deadline.",
-      "documentation": "docs/frontend/03-task-device-location.md"
+      "reason": "Preview horizontal wayline geometry independently of airport markers; add fixed KMZ dependency, credential-isolated bounded downloads, cancellation and validated streamed XML extraction.",
+      "documentation": "docs/frontend/03a-task-wayline-preview.md"
     }
   ]
 }

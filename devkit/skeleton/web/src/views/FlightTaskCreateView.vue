@@ -15,11 +15,12 @@
 -->
 
 <script setup lang="ts">
-import { ref, watch, toRef, onMounted, onUnmounted } from 'vue'
+import { ref, watch, computed, toRef, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
 import { useFlightTaskForm } from '@/composables/useFlightTaskForm'
 import { fetchFlightTaskDetail } from '@/api/flightTask'
+import { useTaskWaylinePreview } from '@/composables/useTaskWaylinePreview'
 import { useTaskDeviceLocation } from '@/composables/useTaskDeviceLocation'
 import { applyBaseImagery } from '@/utils/cesiumImagery'
 import TaskBasicSection from '@/components/flight-task/TaskBasicSection.vue'
@@ -46,6 +47,50 @@ const mapContainer = ref<HTMLDivElement | null>(null)
 let viewer: Cesium.Viewer | null = null
 const { position: devicePosition, loading: locationLoading, message: locationMessage, locate } = useTaskDeviceLocation(toRef(form, 'deviceSn'))
 
+const visibleWaylineUuid = computed(() => form.planType === 'manual' ? null : form.waylineUuid)
+const { legs: waylineLegs, loading: waylineLoading, message: waylineMessage, reload: reloadWayline } = useTaskWaylinePreview(visibleWaylineUuid)
+const waypointCount = computed(() => waylineLegs.value.reduce((sum, leg) => sum + leg.points.length, 0))
+let waylineEntityIds: string[] = []
+
+function focusWayline(includeDevice = false): void {
+  if (!viewer || !waypointCount.value) return
+  const points = waylineLegs.value.flatMap(leg => leg.points.map(p => Cesium.Cartesian3.fromDegrees(p.longitude, p.latitude)))
+  if (includeDevice && devicePosition.value) points.push(Cesium.Cartesian3.fromDegrees(devicePosition.value.longitude, devicePosition.value.latitude))
+  const sphere = Cesium.BoundingSphere.fromPoints(points)
+  viewer.camera.cancelFlight()
+  viewer.camera.flyToBoundingSphere(sphere, { duration: 0.8, offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, Math.max(250, sphere.radius * 3)) })
+}
+
+function showWayline(): void {
+  if (!viewer || viewer.isDestroyed()) return
+  for (const id of waylineEntityIds) viewer.entities.removeById(id)
+  waylineEntityIds = []
+  waylineLegs.value.forEach((leg, legIndex) => {
+    const positions = leg.points.map(p => Cesium.Cartesian3.fromDegrees(p.longitude, p.latitude))
+    if (positions.length > 1) {
+      const id = `task-wayline-${legIndex}-path`
+      viewer!.entities.add({ id, polyline: { positions, width: 4, material: Cesium.Color.fromCssColorString('#39e58c'), clampToGround: true } })
+      waylineEntityIds.push(id)
+    }
+    leg.points.forEach((p, i) => {
+      const id = `task-wayline-${legIndex}-point-${p.index}`
+      viewer!.entities.add({ id, position: positions[i],
+        point: { pixelSize: 10, color: Cesium.Color.fromCssColorString('#39e58c'), outlineColor: Cesium.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+        label: { text: (waylineLegs.value.length > 1 ? `${legIndex + 1}-` : '') + String(p.index + 1), font: 'bold 14px sans-serif', fillColor: Cesium.Color.WHITE, showBackground: true, pixelOffset: new Cesium.Cartesian2(0, -24), disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      })
+      waylineEntityIds.push(id)
+    })
+  })
+  focusWayline(true)
+}
+watch(waylineLegs, showWayline)
+
+function handleWaylineUpdate(uuid: string | null): void {
+  if (uuid && uuid === form.waylineUuid) void reloadWayline()
+  else form.waylineUuid = uuid
+}
+
+
 function showDevicePosition(): void {
   if (!viewer || viewer.isDestroyed()) return
   viewer.camera.cancelFlight()
@@ -59,6 +104,7 @@ function showDevicePosition(): void {
     point: { pixelSize: 14, color: Cesium.Color.CYAN, outlineColor: Cesium.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
     label: { text: form.deviceName || form.deviceSn || '', font: '14px sans-serif', fillColor: Cesium.Color.WHITE, showBackground: true, pixelOffset: new Cesium.Cartesian2(0, -28), disableDepthTestDistance: Number.POSITIVE_INFINITY },
   })
+  if (waypointCount.value) { focusWayline(true); return }
   focusDevice()
 }
 function focusDevice(): void {
@@ -106,6 +152,7 @@ onMounted(() => {
     return
   }
   showDevicePosition()
+  showWayline()
   applyBaseImagery(viewer).catch((err) => {
     console.error('[FlightTaskCreate] 底图加载失败', err)
   })
@@ -188,7 +235,7 @@ function handleNameUpdate(value: string): void {
               <WaylineSection
                 :wayline-uuid="form.waylineUuid"
                 :wayline-name="form.waylineName"
-                @update:wayline-uuid="form.waylineUuid = $event"
+                @update:wayline-uuid="handleWaylineUpdate"
                 @update:wayline-name="form.waylineName = $event"
               />
               <p v-if="errors.waylineUuid" class="field-error">{{ errors.waylineUuid }}</p>
@@ -268,6 +315,11 @@ function handleNameUpdate(value: string): void {
           <div v-if="form.deviceSn" class="device-map-status" role="status">
             <span>{{ locationLoading ? '正在定位设备…' : locationMessage || '设备上报位置' }}</span>
             <button type="button" :disabled="locationLoading" @click="locateDevice">定位设备</button>
+          </div>
+          <div v-if="visibleWaylineUuid" class="device-map-status" role="status">
+            <span>{{ waylineLoading ? '正在加载航线…' : waylineMessage || `航线平面预览 · ${waypointCount} 个航点` }}</span>
+            <button v-if="waylineMessage" type="button" @click="reloadWayline">重试</button>
+            <button v-else type="button" :disabled="waylineLoading || !waypointCount" @click="focusWayline()">查看整条航线</button>
           </div>
         </div>
       </div>

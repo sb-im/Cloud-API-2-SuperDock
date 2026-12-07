@@ -12,7 +12,7 @@
 | 04 | 后端任务机场补查、三型号及空拓扑处理 | 读取器及可选SDK接入完成；见[后端索引](backend/README.md) |
 | 05 | 前端设备发现、分页与选择重试 | [已完成](frontend/01-device-discovery.md) |
 | 06 | 驾驶舱真实机型入口与通用资源配置 | [已完成](frontend/02-cockpit-entry.md)，静态包部署另列 |
-| 07 | 任务地图机场定位、航线预览 | [机场定位已完成](frontend/03-task-device-location.md)，航线预览下一项 |
+| 07 | 任务地图机场定位、航线预览 | [机场定位](frontend/03-task-device-location.md)与[航线预览](frontend/03a-task-wayline-preview.md)已完成 |
 | 08 | 同源底图、偏好迁移、高程认证 | 待分别迁入 |
 | 09 | 地图初始化归属、地形开关、无效坐标过滤 | 待分别迁入 |
 | 10 | 双语基础与业务页面翻译 | 待按页面/模块拆分迁入 |

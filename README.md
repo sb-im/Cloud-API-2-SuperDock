@@ -2,7 +2,7 @@
 
 本分支 `feature/superdock-v1.1.0` 直接从原始 `baseline/original-skeleton-v1.1.0`（`50089b1`）建立，在官方目录内按功能增量修改。原始分支保持不变。
 
-已完成任务冲突计算修复，已完成可选的后端任务机场补查与相关验证；详见[后端进度](docs/backend/README.md)。数据库配套见[database入口](database/readme.md)，TAS与后端的衔接见[实施顺序](deploy/INTEGRATION.md)，前端已完成[设备发现与选择](docs/frontend/01-device-discovery.md)，其余功能待逐项迁入。参见 [迁移清单与当前状态](docs/README.md) 和 [第一笔修改说明](docs/backend/01-task-conflicts.md)。
+已完成任务冲突计算修复，已完成可选的后端任务机场补查与相关验证；详见[后端进度](docs/backend/README.md)。数据库配套见[database入口](database/readme.md)，TAS与后端的衔接见[实施顺序](deploy/INTEGRATION.md)，前端已完成设备发现、驾驶舱入口/缓存与任务地图定位/预览，详细状态见[前端索引](docs/frontend/README.md)，其余功能待逐项迁入。参见 [迁移清单与当前状态](docs/README.md) 和 [第一笔修改说明](docs/backend/01-task-conflicts.md)。
 
 下面的来源、文件数和 tree 哈希描述原始基线，不代表修改后的 HEAD。
 
