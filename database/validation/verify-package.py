@@ -32,7 +32,9 @@ def main():
         for entry in frontend["changes"]:
             assert entry["path"].startswith("devkit/skeleton/web/")
             assert entry["reason"] and (ROOT / entry["documentation"]).is_file()
-            source = git("show", entry["source_commit"] + ":" + entry["path"])
+            source_path = entry.get("source_path", entry["path"])
+            assert not Path(source_path).is_absolute() and ".." not in Path(source_path).parts
+            source = git("show", entry["source_commit"] + ":" + source_path)
             assert hashlib.sha256(source).hexdigest() == entry["source_sha256"]
             assert entry["source_content_changed"] == (source != (ROOT / entry["path"]).read_bytes())
         declared_changes.extend(frontend["changes"])

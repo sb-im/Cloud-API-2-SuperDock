@@ -9,7 +9,7 @@ vi.mock('@/utils/runtimeConfig', () => ({ getRuntimeConfig: (key: string, fallba
   FH2_ADDRESS: 'https://platform.example', FH2_ASSET_HOST: 'https://assets.example/native',
   FH2_BASE_URL: 'https://gateway.example/api', FH2_PRJ_ID: 'fixture-project',
 }[key] ?? fallback) }))
-beforeEach(() => { vi.resetModules(); runtime.path = '' })
+beforeEach(() => { vi.resetModules(); runtime.path = ''; vi.stubGlobal('fetch', vi.fn()) })
 afterEach(() => vi.unstubAllGlobals())
 describe('cockpit SDK resource ownership', () => {
   it('changes only the asset host for a supported cockpit and locks that choice', async () => {

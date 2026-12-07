@@ -115,7 +115,7 @@
       "path": "devkit/skeleton/web/src/composables/useFH2CockpitAssets.test.ts",
       "baseline_blob": null,
       "mode": "100644",
-      "current_sha256": "e66ca06281ca2a71ae108304f3460a021319c65ef8868638df1da20600864cb4",
+      "current_sha256": "b00dcd6b3c5c0395993941149e19d547c8f36624bd311c2d90de9333dc8da4e1",
       "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
       "source_sha256": "7a4251b1e81d82f5138dc8e99a0d801710082498553f44437f28a8fd6b64be0d",
       "source_content_changed": true,
@@ -126,12 +126,12 @@
       "path": "devkit/skeleton/web/src/composables/useFH2Config.ts",
       "baseline_blob": "07913cbbd89dcc1171fe9c9394646ccabece259a",
       "mode": "100644",
-      "current_sha256": "04c7558f777b15f53f43b4c135a81ae06df6a72c6a6150f228ac8b474b0f5e63",
+      "current_sha256": "87d2735e3c62ce81a8ef366e4f8b2d1a7ca5e8a46e3b38501da418dfcbd3b851",
       "source_commit": "bc6556743c85c5c81360f00fa8b1a65a6980239f",
       "source_sha256": "64b536946e5022ff17bdf5e9654fa1220fafe47240306991acecc1f5fd93dfb4",
       "source_content_changed": true,
-      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
-      "documentation": "docs/frontend/02-cockpit-entry.md"
+      "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable. Install scoped HTML freshness using the resolved asset path.",
+      "documentation": "docs/frontend/02a-cockpit-entry-cache.md"
     },
     {
       "path": "devkit/skeleton/web/src/router/cockpitNavigation.test.ts",
@@ -154,6 +154,30 @@
       "source_content_changed": false,
       "reason": "Resolve actual model pairs before SDK initialization; isolate SDK document ownership, cancellation and same-origin deployment configuration. Preserve prior device discovery where applicable.",
       "documentation": "docs/frontend/02-cockpit-entry.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/utils/cockpitEntryFreshness.test.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "ecb06f6138fb2fd4517847bb363946d890f99114cffe92b9ea4eb9a39848ace3",
+      "source_commit": "18161e94461bdaf9a33335042cef6f9ca6fe56b5",
+      "source_path": "cockpit/tests/cache.cjs",
+      "source_sha256": "b75388573113af2dcd1c10f255a7405a0fe2e879298da8b7edfc8f848c991de8",
+      "source_content_changed": true,
+      "reason": "Move scoped HTML entry freshness into typed application configuration so Vite and runtime paths agree; preserve request semantics and verify scope.",
+      "documentation": "docs/frontend/02a-cockpit-entry-cache.md"
+    },
+    {
+      "path": "devkit/skeleton/web/src/utils/cockpitEntryFreshness.ts",
+      "baseline_blob": null,
+      "mode": "100644",
+      "current_sha256": "51028ae32ee0a7046cf15c3d907947a207b9c418c5a6d722f72ece75859f08f4",
+      "source_commit": "18161e94461bdaf9a33335042cef6f9ca6fe56b5",
+      "source_path": "devkit/skeleton/web/public/cockpit-entry-freshness.js",
+      "source_sha256": "1b750aed4545d226b3a22217851bb6fa391347a380b3a319b2682dd1b9f5fd71",
+      "source_content_changed": true,
+      "reason": "Move scoped HTML entry freshness into typed application configuration so Vite and runtime paths agree; preserve request semantics and verify scope.",
+      "documentation": "docs/frontend/02a-cockpit-entry-cache.md"
     },
     {
       "path": "devkit/skeleton/web/src/utils/superdockCockpit.test.ts",

@@ -15,6 +15,7 @@
  */
 
 import { superDockDocument, lockCockpitAssets } from '@/utils/superdockCockpit'
+import { installCockpitEntryFreshness } from '@/utils/cockpitEntryFreshness'
 import { getRuntimeConfig } from '@/utils/runtimeConfig'
 
 /** FH2 通知推送 WebSocket 路径（相对于 FH2 网关根） */
@@ -117,6 +118,7 @@ export function useFH2Config(): FH2ConfigResult {
   const explicitWss = getRuntimeConfig('FH2_WSS_URL')
   const wssUrl = explicitWss || toWebSocketUrl(baseUrl, NOTIFICATION_WS_PATH)
 
+  if (superDockDocument) installCockpitEntryFreshness(address)
   lockCockpitAssets()
   return {
     address,
