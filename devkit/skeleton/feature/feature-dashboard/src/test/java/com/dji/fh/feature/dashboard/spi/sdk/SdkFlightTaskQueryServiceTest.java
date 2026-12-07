@@ -111,6 +111,83 @@ class SdkFlightTaskQueryServiceTest {
     }
 
     @Test
+    void mergesAdditionalAirportsWithoutDuplicatesAndCachesTheCombinedList() {
+        java.util.concurrent.atomic.AtomicInteger reads = new java.util.concurrent.atomic.AtomicInteger();
+        service = new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService, () -> {
+            reads.incrementAndGet();
+            return List.of(DOCK_SN, "fixture-superdock-88105");
+        }) {
+            @Override
+            FlightTaskModule requireFlightTaskModule() { return flightTaskModule; }
+        };
+        stubByTaskType(taskType -> List.of());
+        service.listTasksPaged(null, 1, 10);
+        service.listTasksPaged(null, 1, 10);
+        assertThat(capturedSns).isNotEmpty().allSatisfy(sns ->
+                assertThat(sns).containsExactly(DOCK_SN, "fixture-superdock-88105"));
+        assertThat(reads.get()).isEqualTo(1);
+    }
+
+    @Test
+    void supplementaryReadFailureIsNotCachedAsAnEmptyAirportList() {
+        java.util.concurrent.atomic.AtomicInteger reads = new java.util.concurrent.atomic.AtomicInteger();
+        service = new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService, () -> {
+            if (reads.incrementAndGet() == 1) throw new IllegalStateException("synthetic unavailable");
+            return List.of("fixture-superdock-88105");
+        }) {
+            @Override
+            FlightTaskModule requireFlightTaskModule() { return flightTaskModule; }
+        };
+        stubByTaskType(taskType -> List.of());
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> service.listTasksPaged(null, 1, 10))
+                .isInstanceOf(IllegalStateException.class);
+        service.listTasksPaged(null, 1, 10);
+        assertThat(reads.get()).isEqualTo(2);
+        assertThat(capturedSns).isNotEmpty().allSatisfy(sns ->
+                assertThat(sns).containsExactly(DOCK_SN, "fixture-superdock-88105"));
+    }
+
+    @Test
+    void supplementaryAirportsReachSummaryListAndNameChecksEvenWithoutNativeAirports() {
+        when(deviceQueryService.listDevices()).thenReturn(List.of());
+        var reads = new java.util.concurrent.atomic.AtomicInteger();
+        service = new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService, () -> {
+            reads.incrementAndGet();
+            return List.of("fixture-offline-airport");
+        }) {
+            @Override
+            FlightTaskModule requireFlightTaskModule() { return flightTaskModule; }
+        };
+        stubByTaskType(taskType -> List.of());
+        for (Runnable query : List.<Runnable>of(
+                () -> service.listTasks("month"),
+                () -> service.listTasksPaged(null, 1, 10),
+                () -> service.existsTaskWithName("fixture-task", null))) {
+            capturedSns.clear();
+            query.run();
+            assertThat(capturedSns).isNotEmpty().allSatisfy(sns ->
+                    assertThat(sns).containsExactly("fixture-offline-airport"));
+        }
+        assertThat(reads.get()).isEqualTo(1);
+    }
+
+    @Test
+    void unavailableSdkDoesNotTriggerSupplementaryHttpQueries() {
+        var reads = new java.util.concurrent.atomic.AtomicInteger();
+        service = new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService, () -> {
+            reads.incrementAndGet();
+            return List.of("fixture-airport");
+        }) {
+            @Override
+            FlightTaskModule requireFlightTaskModule() { return null; }
+        };
+        assertThat(service.listTasks("month")).isEmpty();
+        assertThat(service.listTasksPaged(null, 1, 10).totalCount()).isZero();
+        assertThat(service.existsTaskWithName("fixture-task", null)).isFalse();
+        assertThat(reads.get()).isZero();
+    }
+
+    @Test
     void listTasksPaged_shouldQueryEveryTaskType_whenListing() {
         stubByTaskType(taskType -> List.of(task("uuid-" + taskType, "1700000000000")));
 

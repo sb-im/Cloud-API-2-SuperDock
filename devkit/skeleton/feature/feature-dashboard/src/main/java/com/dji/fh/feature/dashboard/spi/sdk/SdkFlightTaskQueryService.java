@@ -124,6 +124,7 @@ public class SdkFlightTaskQueryService implements FlightTaskQueryService {
 
     private final DeviceQueryService deviceQueryService;
     private final WaylineQueryService waylineQueryService;
+    private final java.util.function.Supplier<List<String>> additionalAirports;
     private final AtomicReference<CachedSns> cachedAirportSns = new AtomicReference<>();
 
     /**
@@ -134,6 +135,12 @@ public class SdkFlightTaskQueryService implements FlightTaskQueryService {
      */
     public SdkFlightTaskQueryService(DeviceQueryService deviceQueryService,
                                      WaylineQueryService waylineQueryService) {
+        this(deviceQueryService, waylineQueryService, List::of);
+    }
+
+    SdkFlightTaskQueryService(DeviceQueryService deviceQueryService, WaylineQueryService waylineQueryService,
+                              java.util.function.Supplier<List<String>> additionalAirports) {
+        this.additionalAirports = java.util.Objects.requireNonNull(additionalAirports);
         this.deviceQueryService = deviceQueryService;
         this.waylineQueryService = waylineQueryService;
     }
@@ -309,10 +316,13 @@ public class SdkFlightTaskQueryService implements FlightTaskQueryService {
         }
 
         List<DeviceSnapshot> devices = deviceQueryService.listDevices();
-        List<String> sns = devices.stream()
+        var airportSns = new java.util.LinkedHashSet<String>();
+        devices.stream()
                 .filter(d -> isGatewayDevice(d.deviceClass()))
                 .map(DeviceSnapshot::sn)
-                .toList();
+                .forEach(airportSns::add);
+        airportSns.addAll(additionalAirports.get());
+        List<String> sns = List.copyOf(airportSns);
         cachedAirportSns.set(new CachedSns(sns, System.currentTimeMillis()));
         return sns;
     }
@@ -740,7 +750,7 @@ public class SdkFlightTaskQueryService implements FlightTaskQueryService {
     }
 
     /**
-     * 带时间戳的在线机场 SN 缓存条目。
+     * 带时间戳的机场 SN 缓存条目（含离线机场）。
      */
     private record CachedSns(List<String> sns, long timestampMs) {
 

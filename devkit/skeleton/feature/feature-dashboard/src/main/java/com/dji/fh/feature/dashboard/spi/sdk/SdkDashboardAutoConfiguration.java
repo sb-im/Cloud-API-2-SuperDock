@@ -25,10 +25,13 @@ import com.dji.fh.feature.dashboard.spi.PersonnelCountService;
 import com.dji.fh.feature.dashboard.spi.WaylineQueryService;
 import com.dji.fh.feature.user.repository.UserRepository;
 import com.dji.fh.kernel.spi.query.DeviceQueryService;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 
 /**
  * SDK 模式下的看板 SPI 实现自动装配。
@@ -44,10 +47,23 @@ import org.springframework.context.annotation.Configuration;
 @ConditionalOnClass(name = "com.dji.flighthubsdk.FlightHubSDK")
 public class SdkDashboardAutoConfiguration {
 
+    /** Explicit opt-in: native SDK deployments do not require the topology HTTP endpoint. */
+    @Bean
+    @ConditionalOnMissingBean(SuperDockTaskAirports.class)
+    @ConditionalOnProperty(name = "fh.skeleton.feature.dashboard.superdock-task-discovery-enabled",
+            havingValue = "true")
+    SuperDockTaskAirports superDockTaskAirports(Environment environment) {
+        return new SuperDockTaskAirports(environment);
+    }
+
     @Bean
     public FlightTaskQueryService flightTaskQueryService(DeviceQueryService deviceQueryService,
-                                                         WaylineQueryService waylineQueryService) {
-        return new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService);
+                                                         WaylineQueryService waylineQueryService,
+                                                         ObjectProvider<SuperDockTaskAirports> additionalAirports) {
+        SuperDockTaskAirports airports = additionalAirports.getIfAvailable();
+        return airports == null
+                ? new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService)
+                : new SdkFlightTaskQueryService(deviceQueryService, waylineQueryService, airports::list);
     }
 
     @Bean
