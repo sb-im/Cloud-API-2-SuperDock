@@ -81,6 +81,22 @@ def main():
         assert entry["same_as_previous_review"] == (entry["sha256"] == entry["previous_sha256"])
     print(f"PASS {len(comparison['files'])} persistence comparisons")
 
+    models = {"s25m4": "3-88104-0", "s25m400": "3-88105-0", "s25m400s": "3-88106-0"}
+    mapping_dir = ROOT / "deploy/tas-mapping"
+    assert {p.name for p in mapping_dir.glob("*.json")} == {name + ".json" for name in models}
+    for model, key in models.items():
+        path = mapping_dir / (model + ".json")
+        source = git("show", "bca6b4f490e64ad5337ccbd76a3276154b8090b9:backend/config/tas-mapping/" + path.name)
+        assert path.read_bytes() == source, "TAS source changed: " + model
+        assert json.loads(path.read_text()) == {"device_model_key_map": {key: model}, "device_type_map": {key: key}}, model
+        for engine in ["mysql", "postgresql"]:
+            sql = (ROOT / "database" / engine / ("register-" + model + ".sql")).read_text()
+            assert set(re.findall(r"3-881[0-9]+-0", sql)) == {key}, (engine, model)
+            assert "'" + model + "'" in sql, (engine, model)
+    reader = ROOT / "devkit/skeleton/feature/feature-dashboard/src/main/java/com/dji/fh/feature/dashboard/spi/sdk/SuperDockTaskAirports.java"
+    assert set(re.findall(r"3-881[0-9]+-0", reader.read_text())) == set(models.values())
+    print("PASS 3 TAS mappings: original bytes, exact fields, SQL and backend model alignment")
+
     markdown = [ROOT / name for name in ["README.md", "AGENTS.md", "CLAUDE.md"]]
     markdown += sorted((ROOT / "database").rglob("*.md"))
     markdown += sorted((ROOT / "docs").rglob("*.md"))

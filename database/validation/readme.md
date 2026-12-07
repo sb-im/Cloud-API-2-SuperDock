@@ -6,7 +6,7 @@
 |---|---|
 | [imported-files.json](imported-files.json) | 15份SQL原始/当前哈希及修改性质；6份仅清理注释，9份原样 |
 | [persistence-comparison.json](persistence-comparison.json) | v1.1.0七个持久化文件与之前审核版的来源对照 |
-| [verify-package.py](verify-package.py) | 只读校验原始devkit及当前8处后端变化、SQL来源和非注释内容、索引、文档及隔离结果 |
+| [verify-package.py](verify-package.py) | 只读校验原始devkit及当前8处后端变化、SQL来源和非注释内容、索引、文档、三TAS映射和隔离结果 |
 | [run-isolated.py](run-isolated.py) | 仅本机Unix Docker、无网络/无宿主端口、tmpfs临时数据库；不支持外部DSN，不自动拉镜像 |
 | [result.json](result.json) | 本次18项检查、镜像ID、SQL/原DDL哈希与清理结果 |
 | readme.md | 本目录入口与测试边界 |
@@ -18,3 +18,5 @@ SQL行为变动后先扩展来源与针对性检查，再运行 `python3 databas
 实际检查包括原始用户DDL重复执行/零账号、结构审计缺口、两引擎三型号登记/幂等、verify无写入、默认回滚不动作、逐型号启用回滚/重新登记，以及同键异值不覆盖/删除。MySQL和PostgreSQL夹具仅是脚本最低表契约，不是生产DDL。
 
 真实平台schema、额外约束/权限、并发登记、跨服务恢复和现场链路尚待目标环境验证。回滚依赖执行前快照，测试不能证明历史同值行归属。此次未修改Java/Vue，没有重复其业务回归。
+
+TAS三份JSON同时核对原始Git来源、精确字段和值，并与两引擎登记SQL和后端支持型号集合对齐。静态通过不能证明目标服务已安装/加载物模型。
