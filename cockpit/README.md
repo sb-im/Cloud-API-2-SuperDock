@@ -9,10 +9,11 @@
 | 文件/目录 | 用途 |
 |---|---|
 | base/ | 固定版本主脚本与通用入口模板 |
+| assets/ | 运行时真实机型能力适配器 |
 | patches/ | 逐功能精确替换，匹配次数不符即失败 |
 | tests/ | 不连接设备的回归 |
 | vendor/ | 补丁所需第三方库及许可证 |
 | manifest.json | 来源、基线哈希和补丁执行顺序 |
 | dist/ | 本地构建结果，不提交 |
 
-基线整理不等于FPV、辅助影像、TTS已完成，后续各功能按独立提交加入。详见[前端索引](../docs/frontend/README.md)和[本次构建审核](../docs/frontend/06-cockpit-build.md)。
+已加入真实机型/M400 FPV适配，辅助阶段、双路和TTS按后续独立提交加入。隔离回归不等于设备播放验收。详见[前端索引](../docs/frontend/README.md)和[本次构建审核](../docs/frontend/06-cockpit-build.md)。

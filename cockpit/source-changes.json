@@ -1,12 +1,21 @@
 {
   "changes": [
     {
-      "path": "cockpit/base/index.html",
-      "source_commit": "301be531033bc19e7c9daec267dcca67b1404a09",
-      "source_path": "cockpit/base/index.html",
-      "source_sha256": "cb078d0365482416f49507171bec889af173e5902e6388dd97380b5b6290afdb",
+      "path": "cockpit/assets/superdock-cockpit-compat.js",
+      "source_commit": "66080348d51c0f51b596816dfd9e580a6241c711",
+      "source_path": "cockpit/assets/superdock-cockpit-compat.js",
+      "source_sha256": "c84545d194ffa627d373c4cdf22a3f79b42622a31324f5e1253c9e72e1a98356",
       "source_content_changed": false,
-      "sha256": "cb078d0365482416f49507171bec889af173e5902e6388dd97380b5b6290afdb",
+      "sha256": "c84545d194ffa627d373c4cdf22a3f79b42622a31324f5e1253c9e72e1a98356",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/base/index.html",
+      "source_commit": "66080348d51c0f51b596816dfd9e580a6241c711",
+      "source_path": "cockpit/base/index.html",
+      "source_sha256": "b5164bb1703c46f9a9d58997d4cec4655870673924245e8aa99f47c2fe140700",
+      "source_content_changed": false,
+      "sha256": "b5164bb1703c46f9a9d58997d4cec4655870673924245e8aa99f47c2fe140700",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -25,6 +34,24 @@
       "source_sha256": "a48d9cca80ca4c33d4620169556d57269f7584f2664edbdbc6e47c90fba02cef",
       "source_content_changed": true,
       "sha256": "4cfc003d3b775f9442af7ee48b8df8a08e526601bcd74bcf8653b3f622ae857b",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/adapter-before.js",
+      "source_commit": "66080348d51c0f51b596816dfd9e580a6241c711",
+      "source_path": "cockpit/tests/adapter-before.js",
+      "source_sha256": "a3b1f099ca5458dfbdb8343f9466936ac1026ff144b41613c94693fde2fd20d1",
+      "source_content_changed": false,
+      "sha256": "a3b1f099ca5458dfbdb8343f9466936ac1026ff144b41613c94693fde2fd20d1",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/adapter.cjs",
+      "source_commit": "66080348d51c0f51b596816dfd9e580a6241c711",
+      "source_path": "cockpit/tests/adapter.cjs",
+      "source_sha256": "e7115c889ea0d881cdef796b2624b62c522f860cf2d6ecef30f91bb80447744a",
+      "source_content_changed": true,
+      "sha256": "be374df747d40031a692e9d36bf85e3148139fd1cff3e870b26552b710b19aeb",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
