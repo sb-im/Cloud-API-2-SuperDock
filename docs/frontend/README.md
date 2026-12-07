@@ -18,8 +18,10 @@
 | 06c | 按上报容量双路选择 | [已迁入](06c-live-selection.md)，设备并播待验 |
 | 06d | 原版TTS文本入口及协议 | [已迁入](06d-tts-text.md)，资源API/听音待验 |
 | 06e | TTS上报参数保持 | [已迁入](06e-tts-parameters.md) |
-| 06f | 原版设置子页及播放确认 | 本轮迁入中 |
+| 06f | 原版设置子页及播放确认 | [已迁入](06f-tts-settings.md)，实际听音/资源API待验 |
 
 [逐文件清单](source-changes.json)保留原始blob、参考提交、当前哈希及理由；不扩大后端旧审计的时间点结论。当前没有部署或浏览器/设备联调。
 
 [返回总清单](../README.md)
+
+本次用户选定的3/4/5/6范围已逐项本地提交，实际检查汇总见[selected-steps-result.json](selected-steps-result.json)。地图剩余修复、双语和PSDK新增兼容任务没有混入本轮。

@@ -29,11 +29,11 @@
     },
     {
       "path": "cockpit/manifest.json",
-      "source_commit": "047c53803f2ba46cc9ba73c16c9d0eb65834964a",
+      "source_commit": "94b472a97fa1eb392c1bd12bd10f972d1bff194e",
       "source_path": "cockpit/manifest.json",
-      "source_sha256": "3e70ac31f4780e69578f50ca3974de5c1c9014ac6b5d6c2308df148ec3553beb",
+      "source_sha256": "1c145214d1492fd3bd1fd463807dd1dcc6c26ecbc507fe69c8551f23ed8b0858",
       "source_content_changed": true,
-      "sha256": "0313b1692b10dcd0101ee7c38d9fcb393ff31f466cfc3358c7e4dbd8abeeca02",
+      "sha256": "a6d99032d9dd06ee8af64457d47604e045ddae706773f97da22e6eb9ba0baca1",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -64,12 +64,30 @@
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
+      "path": "cockpit/patches/tts-controller.js",
+      "source_commit": "94b472a97fa1eb392c1bd12bd10f972d1bff194e",
+      "source_path": "cockpit/patches/tts-controller.js",
+      "source_sha256": "9b1ebb5d8d7743b3f19bc9d317e60c87f4eee3dc4d1dd6fc3626437db59af04f",
+      "source_content_changed": true,
+      "sha256": "13a2fe7246c22dcffce3214a55182dc948e3eb713306f7001967c99013f5d8a1",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
       "path": "cockpit/patches/tts_parameters.py",
       "source_commit": "047c53803f2ba46cc9ba73c16c9d0eb65834964a",
       "source_path": "cockpit/patches/tts_parameters.py",
       "source_sha256": "0739b539a6ca0e8d8765ccba69a779a9926a8836999d4efd061b6ae94fd91a8c",
       "source_content_changed": false,
       "sha256": "0739b539a6ca0e8d8765ccba69a779a9926a8836999d4efd061b6ae94fd91a8c",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/patches/tts_settings.py",
+      "source_commit": "94b472a97fa1eb392c1bd12bd10f972d1bff194e",
+      "source_path": "cockpit/patches/tts_settings.py",
+      "source_sha256": "a08ebf1ae45df0e24ec74c7138353ed420208d34c2258d4f4595189bbd15c3fa",
+      "source_content_changed": true,
+      "sha256": "61e28dbc25d24204a9c1c42aac30b8d7da6123c38e3752daf27908f2f36dde5a",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -127,12 +145,27 @@
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
+      "path": "cockpit/tests/tts-controller.cjs",
+      "source_commit": "94b472a97fa1eb392c1bd12bd10f972d1bff194e",
+      "source_path": "cockpit/tests/tts-controller.cjs",
+      "source_sha256": "c87ea5576e77c52ef03816fb89359e281558ca1b673f9b2f42e216287bfaf12e",
+      "source_content_changed": true,
+      "sha256": "fde7c729fa667f0b99973d55634c9195feb6821e26e434f015f9abbb50d05521",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
       "path": "cockpit/tests/tts-parameters.cjs",
       "source_commit": "047c53803f2ba46cc9ba73c16c9d0eb65834964a",
       "source_path": "cockpit/tests/tts-parameters.cjs",
       "source_sha256": "d122a871659bc5b4543dbf12bc78fed5857aa3a014ea2f772dddbeb612eb57ce",
       "source_content_changed": false,
       "sha256": "d122a871659bc5b4543dbf12bc78fed5857aa3a014ea2f772dddbeb612eb57ce",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/tts-settings-readiness.cjs",
+      "origin": "new-review-work",
+      "sha256": "f65c3d1cc56ed871aca2739e3c60b5d0200481d1d881b787a0d7fe2868b04efa",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -166,6 +199,12 @@
       "source_sha256": "e4ca81fecf6494054ce76872001002345c524c3036c41d3b761bf9db349daddd",
       "source_content_changed": false,
       "sha256": "e4ca81fecf6494054ce76872001002345c524c3036c41d3b761bf9db349daddd",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "tools/test-cockpit.py",
+      "origin": "new-review-work",
+      "sha256": "b91f4141e64ed58f49ede2b3b1429c256d6cc91dcd37f9077c71059f6b2b8a1e",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {

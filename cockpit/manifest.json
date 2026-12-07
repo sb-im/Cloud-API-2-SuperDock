@@ -5,9 +5,10 @@
     "assist_phase.py",
     "live_selection.py",
     "tts_text.py",
-    "tts_parameters.py"
+    "tts_parameters.py",
+    "tts_settings.py"
   ],
-  "expected_script_sha256": "c63cb84ddf92cb3b45c32251bd5585012609d4cb38ced602d9eb9c092b9a9c9c",
+  "expected_script_sha256": "21de296ad7aa1ded34e1802a447f4201a1ce2efe914a417b836bb7bc2ded42c0",
   "sdk_profile": "uranus-fe:4173880 (independent static baseline; v1.1.0 runtime compatibility requires integration verification)",
   "external_vendor_sha256": "1505248980c263ce756fbbe8e77b92c13c88a2b0cd17944fcab2b6bd9fea1c58"
 }

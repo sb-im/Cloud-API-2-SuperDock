@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-12-08T00:45:04.158679+08:00",
+  "branch": "feature/superdock-v1.1.0",
+  "selected_plan_steps": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "management_tests": {
+    "files": 57,
+    "passed": 502,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "cockpit_checks": {
+    "assist_cases": 20,
+    "selection_cases": 20,
+    "shared_draft_assertions": 7,
+    "tts_parameter_cases": 4,
+    "tts_controller_groups": 16,
+    "settings_readiness_states": 6,
+    "text_protocol_digest": "passed",
+    "pinned_vendor_adapter": "passed",
+    "node_syntax": "passed",
+    "overlay_build": "passed"
+  },
+  "base_sha256": "6d06c5842cfe561bf94aaac6912af48fb84e029b25419cdaaaf1664399599948",
+  "final_script_sha256": "21de296ad7aa1ded34e1802a447f4201a1ce2efe914a417b836bb7bc2ded42c0",
+  "runtime_integration": "not performed",
+  "pushed": false,
+  "deployed": false,
+  "device_commands_sent": false,
+  "remaining_dependencies": [
+    "authenticated dock position proxy",
+    "matching licensed PaaS/static dependencies",
+    "resource API and object storage",
+    "v1.1.0 runtime contract and device acceptance"
+  ],
+  "unselected_work": [
+    "remaining maps/terrain fixes",
+    "localization",
+    "new PSDK resource compatibility"
+  ]
+}

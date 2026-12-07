@@ -16,4 +16,6 @@
 | manifest.json | 来源、基线哈希和补丁执行顺序 |
 | dist/ | 本地构建结果，不提交 |
 
-已加入真实机型/M400 FPV适配，辅助阶段、双路和TTS按后续独立提交加入。隔离回归不等于设备播放验收。详见[前端索引](../docs/frontend/README.md)和[本次构建审核](../docs/frontend/06-cockpit-build.md)。
+已逐项加入真实机型/M400 FPV、M4E辅助阶段、双路选择与原版TTS。运行python3 tools/test-cockpit.py；完整验证需PAAS_VENDOR_DIR及--require-vendor。隔离回归不等于设备播放验收。详见[前端索引](../docs/frontend/README.md)和[本次构建审核](../docs/frontend/06-cockpit-build.md)。
+
+[source-changes.json](source-changes.json)记录静态源码/测试/工具来源及当前哈希；[TTS最终审核](../docs/frontend/06f-tts-settings.md)说明本次新增的停止竞争与参数就绪修复。覆盖包还依赖同版本原厂资源、资源API和通用反代，完整部署未由这些提交执行。

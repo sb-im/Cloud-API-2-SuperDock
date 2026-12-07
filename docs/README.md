@@ -20,7 +20,7 @@
 | 12 | 驾驶舱固定版本、覆盖构建与依赖清单 | [静态基线已固定](frontend/06-cockpit-build.md)，v1.1.0运行兼容待验 |
 | 13 | M400 FPV、双路选择、动态能力与入口缓存 | [入口缓存](frontend/02a-cockpit-entry-cache.md)和[FPV能力适配](frontend/06a-cockpit-fpv.md)已迁入；[双路选择已迁入](frontend/06c-live-selection.md)，真实播放待验 |
 | 14 | 辅助画面飞行阶段与高度策略 | [M4E策略已迁入](frontend/06b-assist-phase.md)，20项离线回归通过，设备验收待完成 |
-| 15 | 原版 TTS 面板、参数保持及设置交互 | 待分别迁入并验证 |
+| 15 | 原版 TTS 面板、参数保持及设置交互 | [三阶段已迁入](frontend/06f-tts-settings.md)，离线回归通过，设备/资源API验收待完成 |
 | 16 | 总体校验、AI 接手说明及运行差异审计 | [后端差异审计完成](backend/04-audit.md)；其他部分及运行验收待后续 |
 
 迁移完成需要覆盖上述功能及其必要说明、测试和通用配置。生产验收另列；不导入现场信息、旧整包目录、已排除鉴权桥或未请求的电池仓面板。
