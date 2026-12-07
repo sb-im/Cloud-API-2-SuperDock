@@ -29,11 +29,20 @@
     },
     {
       "path": "cockpit/manifest.json",
-      "source_commit": "301be531033bc19e7c9daec267dcca67b1404a09",
+      "source_commit": "f47f8b5da563df7873a1f09d06d3a556c2bf8f74",
       "source_path": "cockpit/manifest.json",
-      "source_sha256": "a48d9cca80ca4c33d4620169556d57269f7584f2664edbdbc6e47c90fba02cef",
+      "source_sha256": "97e4205c948abaaeeec7506c44df035468efae1e899f6b85117e97e3abde4588",
       "source_content_changed": true,
-      "sha256": "4cfc003d3b775f9442af7ee48b8df8a08e526601bcd74bcf8653b3f622ae857b",
+      "sha256": "cc4b0bc26e8dfa1f28f667e890c524077b222220b28002ed0929bfc0cb4d7170",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/patches/assist_phase.py",
+      "source_commit": "f47f8b5da563df7873a1f09d06d3a556c2bf8f74",
+      "source_path": "cockpit/patches/assist_phase.py",
+      "source_sha256": "8f59f1d139b282b7842df45b0cabd54fb6d81cd4a1107d1812826c054a3f412c",
+      "source_content_changed": false,
+      "sha256": "8f59f1d139b282b7842df45b0cabd54fb6d81cd4a1107d1812826c054a3f412c",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -52,6 +61,15 @@
       "source_sha256": "e7115c889ea0d881cdef796b2624b62c522f860cf2d6ecef30f91bb80447744a",
       "source_content_changed": true,
       "sha256": "be374df747d40031a692e9d36bf85e3148139fd1cff3e870b26552b710b19aeb",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/assist-phase.cjs",
+      "source_commit": "f47f8b5da563df7873a1f09d06d3a556c2bf8f74",
+      "source_path": "cockpit/tests/assist-phase.cjs",
+      "source_sha256": "466b52001c5b0eb11b06ae83200976136aa8871d370472effba1b9a4c57960f1",
+      "source_content_changed": false,
+      "sha256": "466b52001c5b0eb11b06ae83200976136aa8871d370472effba1b9a4c57960f1",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {

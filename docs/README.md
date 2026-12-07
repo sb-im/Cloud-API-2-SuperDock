@@ -19,7 +19,7 @@
 | 11 | 机场上报镜位与迟到响应处理 | [前端已迁入](frontend/05-dock-camera-positions.md)，代理/设备验收待完成 |
 | 12 | 驾驶舱固定版本、覆盖构建与依赖清单 | [静态基线已固定](frontend/06-cockpit-build.md)，v1.1.0运行兼容待验 |
 | 13 | M400 FPV、双路选择、动态能力与入口缓存 | [入口缓存](frontend/02a-cockpit-entry-cache.md)和[FPV能力适配](frontend/06a-cockpit-fpv.md)已迁入；双路待迁入、真实播放待验 |
-| 14 | 辅助画面飞行阶段与高度策略 | 待迁入并验证 |
+| 14 | 辅助画面飞行阶段与高度策略 | [M4E策略已迁入](frontend/06b-assist-phase.md)，20项离线回归通过，设备验收待完成 |
 | 15 | 原版 TTS 面板、参数保持及设置交互 | 待分别迁入并验证 |
 | 16 | 总体校验、AI 接手说明及运行差异审计 | [后端差异审计完成](backend/04-audit.md)；其他部分及运行验收待后续 |
 
