@@ -1,13 +1,17 @@
-# 官方 Cloud API 2 管理 Demo（skeleton）完整原始版 v1.1.0
+# Cloud API 2 v1.1.0 — SuperDock 逐项适配
 
-本分支 `baseline/original-skeleton-v1.1.0` 保存 DJI 官方管理 Demo v1.1.0 的完整原始内容，目录结构与官方一致，未做任何修改。
+本分支 `feature/superdock-v1.1.0` 直接从原始 `baseline/original-skeleton-v1.1.0`（`50089b1`）建立，在官方目录内按功能增量修改。原始分支保持不变。
+
+本次只包含任务冲突计算修复及对应测试和说明，其他功能待逐项迁入。参见 [迁移清单与当前状态](docs/README.md) 和 [第一笔修改说明](docs/backend/01-task-conflicts.md)。
+
+下面的来源、文件数和 tree 哈希描述原始基线，不代表修改后的 HEAD。
 
 ## 来源
 
 - 官方仓库：https://github.com/dji-sdk/Cloud-API-2
 - 版本：tag `v1.1.0`，提交 `705c73f48a77bb5120b28d73436d73594d289359`（2026-11-06）
 - 导出方式：对该提交执行 `git archive`，路径保持官方原样
-- 官方 `main` 在此之后还有 1 个提交（`fd679f8`，2026-11-12），未包含
+- 原始基线导出时记录的官方后续提交为 `fd679f8`（2026-11-12）；本分支仅回补其中任务冲突类及测试，其他内容未导入
 
 ## 内容
 
@@ -17,13 +21,13 @@
 | `devkit/config/` | 配套的 Maven `settings.xml` 与 `checkstyle.xml` | 2 |
 | `devkit/libs/` | 私有 SDK `flight-hub-sdk-3.3.7.jar`，分 `amd64/`（约 37 MB）和 `arm64/`（约 41 MB）两个包，以及说明 | 3 |
 | `devkit/LICENSE`、`devkit/THIRD_PARTY_LICENSES.md` | 许可证与 SDK jar 内三方组件的再分发声明 | 2 |
-| `README.md` | 本说明，唯一的非官方文件 | 1 |
+| `README.md` | 原始导出包的来源说明，后在本分支补充增量入口 | 1 |
 
 官方仓库中的其他内容（`devkit/fov-demo`、`devkit/mcp`、`devkit/skills`、`devkit/knowledge`、`sdk/`、`docs/` 等）不属于管理 Demo，未包含。
 
 ## 校验
 
-以下三个目录的 Git tree 哈希与官方提交中的完全相同，可用 `git rev-parse HEAD:<路径>` 复核：
+以下三个目录的 Git tree 哈希与官方提交中的完全相同，可用 `git rev-parse 50089b1:<路径>` 复核：
 
 | 路径 | tree 哈希 |
 |---|---|
@@ -46,7 +50,7 @@ SDK jar 的 SHA256 与 `devkit/libs/README.md` 中官方给出的值一致：
 - SDK 模式接入指南：`devkit/skeleton/docs/sdk-profile-integrator-guide.md`
 - SDK jar 的架构选择与安装命令：`devkit/libs/README.md`
 
-## 已验证与未验证
+## 原始基线的历史验证（本分支验证见各项说明）
 
 2026-12-07 用同一批文件在临时目录（Linux x86_64、JDK 17、Maven 3.9.9、Node 20）验证：
 
