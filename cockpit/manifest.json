@@ -3,9 +3,10 @@
   "base_sha256": "6d06c5842cfe561bf94aaac6912af48fb84e029b25419cdaaaf1664399599948",
   "stages": [
     "assist_phase.py",
-    "live_selection.py"
+    "live_selection.py",
+    "tts_text.py"
   ],
-  "expected_script_sha256": "c03aa4f9bff8213c7a97eceabf9fc8fef025c4e34ec05606f2e0d4804bd12b6b",
+  "expected_script_sha256": "2b23615823d296b19a1b91b2769b768eac038e5a212079b294e2c6d2085164e6",
   "sdk_profile": "uranus-fe:4173880 (independent static baseline; v1.1.0 runtime compatibility requires integration verification)",
   "external_vendor_sha256": "1505248980c263ce756fbbe8e77b92c13c88a2b0cd17944fcab2b6bd9fea1c58"
 }

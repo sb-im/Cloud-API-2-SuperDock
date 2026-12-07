@@ -29,11 +29,11 @@
     },
     {
       "path": "cockpit/manifest.json",
-      "source_commit": "262d363d9caa9c7d3e409db0f781575eae85c9fa",
+      "source_commit": "d0410a1176499b9266b2a4d586af9d6fa9314a55",
       "source_path": "cockpit/manifest.json",
-      "source_sha256": "882c027dd79ec748243600591d1a5ab3ef99be1b58c0fa166c60e63ab6e34198",
+      "source_sha256": "1ee3181f753f3076c704e7478bf404711f83d8c1971eca67fb4790fd90886171",
       "source_content_changed": true,
-      "sha256": "1e1d5f247a7be2b3e50f9e0fbfc02df6054e13190578eaa521dc8bea8aebaa10",
+      "sha256": "7a1ff0e6eab908f883b4fa20bd37b8ed8468005fbc23e992cc1f92a439bd291c",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -61,6 +61,15 @@
       "source_sha256": "c6c2cc6827208e1820307c80435991c21244db752972f84207c744e8cd9a518e",
       "source_content_changed": false,
       "sha256": "c6c2cc6827208e1820307c80435991c21244db752972f84207c744e8cd9a518e",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/patches/tts_text.py",
+      "source_commit": "d0410a1176499b9266b2a4d586af9d6fa9314a55",
+      "source_path": "cockpit/patches/tts_text.py",
+      "source_sha256": "338a01e158a4726f2b1a0fea158560057940d287ce16192c94413246d8e349f2",
+      "source_content_changed": false,
+      "sha256": "338a01e158a4726f2b1a0fea158560057940d287ce16192c94413246d8e349f2",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
@@ -106,6 +115,30 @@
       "source_sha256": "81088d2237d89b88e9b642c87da85e08e6a55ba1ff86bbc13731cb2dbc431f91",
       "source_content_changed": false,
       "sha256": "81088d2237d89b88e9b642c87da85e08e6a55ba1ff86bbc13731cb2dbc431f91",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/tests/tts-text.cjs",
+      "origin": "new-review-work",
+      "sha256": "070ad0505ccb0e0997d483be6044761729e55f02dbfaf50995bbce2706d0c61b",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/vendor/md5/LICENSE",
+      "source_commit": "d0410a1176499b9266b2a4d586af9d6fa9314a55",
+      "source_path": "cockpit/vendor/md5/LICENSE",
+      "source_sha256": "b08b42c21289534dc6dab871be541faec551ea584349370c5081e00e5d58f0b4",
+      "source_content_changed": false,
+      "sha256": "b08b42c21289534dc6dab871be541faec551ea584349370c5081e00e5d58f0b4",
+      "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
+    },
+    {
+      "path": "cockpit/vendor/md5/dist/md5.min.js",
+      "source_commit": "d0410a1176499b9266b2a4d586af9d6fa9314a55",
+      "source_path": "cockpit/vendor/md5/dist/md5.min.js",
+      "source_sha256": "b1ed3142438e5f8e270a27e31d19f908d80bae16a5e1a2ab7731f981a09707fe",
+      "source_content_changed": false,
+      "sha256": "b1ed3142438e5f8e270a27e31d19f908d80bae16a5e1a2ab7731f981a09707fe",
       "reason": "Pinned static overlay migration and local review checks; runtime compatibility is separately verified."
     },
     {
