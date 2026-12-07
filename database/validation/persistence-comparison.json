@@ -1,0 +1,58 @@
+{
+  "baseline_commit": "50089b1dc18e5e22f04291b25dcf7e869ed7371e",
+  "upstream_tag": "v1.1.0",
+  "upstream_commit": "705c73f48a77bb5120b28d73436d73594d289359",
+  "previous_database_review_commit": "9961d04",
+  "files": [
+    {
+      "path": "devkit/skeleton/deploy-init-sql/01-init.sql",
+      "sha256": "127b4834e601a754b5dba68b944bd314e7a2197a70ad5e3a8f10ef290e63562d",
+      "previous_path": "backend/skeleton/deploy-init-sql/01-init.sql",
+      "previous_sha256": "127b4834e601a754b5dba68b944bd314e7a2197a70ad5e3a8f10ef290e63562d",
+      "same_as_previous_review": true
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-user/src/main/resources/schema-user.sql",
+      "sha256": "1aa86ae8649a09bee3b396a8dfd33f620a6a9b6241bc8415d113fe3121b11d9f",
+      "previous_path": "backend/skeleton/feature/feature-user/src/main/resources/schema-user.sql",
+      "previous_sha256": "1aa86ae8649a09bee3b396a8dfd33f620a6a9b6241bc8415d113fe3121b11d9f",
+      "same_as_previous_review": true
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-user/src/main/java/com/dji/fh/feature/user/entity/UserEntity.java",
+      "sha256": "413e6e613066803c23110b88f60e085230fc4ecf7e148a6b3d20e03b60d7ff13",
+      "previous_path": "backend/skeleton/feature/feature-user/src/main/java/com/dji/fh/feature/user/entity/UserEntity.java",
+      "previous_sha256": "413e6e613066803c23110b88f60e085230fc4ecf7e148a6b3d20e03b60d7ff13",
+      "same_as_previous_review": true
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-user/src/main/java/com/dji/fh/feature/user/repository/UserRepository.java",
+      "sha256": "7b47f027d1861ac2ac73d34d62376afc7dd3ff95fee8cf06cf56a9e66571506e",
+      "previous_path": "backend/skeleton/feature/feature-user/src/main/java/com/dji/fh/feature/user/repository/UserRepository.java",
+      "previous_sha256": "7b47f027d1861ac2ac73d34d62376afc7dd3ff95fee8cf06cf56a9e66571506e",
+      "same_as_previous_review": true
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-user/src/main/java/com/dji/fh/feature/user/service/UserService.java",
+      "sha256": "8308a93c81bd96461da501750ebbbde0fe3cca78ace09eae3fdd30f3894291d5",
+      "previous_path": "backend/skeleton/feature/feature-user/src/main/java/com/dji/fh/feature/user/service/UserService.java",
+      "previous_sha256": "8308a93c81bd96461da501750ebbbde0fe3cca78ace09eae3fdd30f3894291d5",
+      "same_as_previous_review": true
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-flight-area/src/main/java/com/dji/fh/feature/flightarea/entity/FlightAreaEntity.java",
+      "sha256": "11ad7461865959555bbc14e15b909dcd3ae690ec4d5d06ad137a15def02b7452",
+      "previous_path": "backend/skeleton/feature/feature-flight-area/src/main/java/com/dji/fh/feature/flightarea/entity/FlightAreaEntity.java",
+      "previous_sha256": "11ad7461865959555bbc14e15b909dcd3ae690ec4d5d06ad137a15def02b7452",
+      "same_as_previous_review": true
+    },
+    {
+      "path": "devkit/skeleton/feature/feature-flight-area/src/main/java/com/dji/fh/feature/flightarea/repository/FlightAreaRepository.java",
+      "sha256": "139ed8fdcc6c678e0d0d1db4bfc71f5c4f24a8392099913af7008050dac4da4c",
+      "previous_path": "backend/skeleton/feature/feature-flight-area/src/main/java/com/dji/fh/feature/flightarea/repository/FlightAreaRepository.java",
+      "previous_sha256": "139ed8fdcc6c678e0d0d1db4bfc71f5c4f24a8392099913af7008050dac4da4c",
+      "same_as_previous_review": true
+    }
+  ],
+  "java_changes_imported": false
+}

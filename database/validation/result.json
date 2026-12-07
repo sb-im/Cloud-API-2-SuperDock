@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-07T15:46:32.970505+00:00",
+  "passed": true,
+  "checks": [
+    "original user DDL can run twice without adding accounts",
+    "read-only audit reports original password_version and flight-area gaps",
+    "mysql: all three models registered, unrelated row retained",
+    "mysql: second registration is idempotent",
+    "mysql: verify query has no write effects",
+    "mysql: every rollback is a no-op by default",
+    "mysql: enabled rollback removes only s25m4 and re-registration restores it",
+    "mysql: enabled rollback removes only s25m400 and re-registration restores it",
+    "mysql: enabled rollback removes only s25m400s and re-registration restores it",
+    "mysql: existing mismatched key is not overwritten or deleted",
+    "postgresql: all three models registered, unrelated row retained",
+    "postgresql: second registration is idempotent",
+    "postgresql: verify query has no write effects",
+    "postgresql: every rollback is a no-op by default",
+    "postgresql: enabled rollback removes only s25m4 and re-registration restores it",
+    "postgresql: enabled rollback removes only s25m400 and re-registration restores it",
+    "postgresql: enabled rollback removes only s25m400s and re-registration restores it",
+    "postgresql: existing mismatched key is not overwritten or deleted"
+  ],
+  "images": {
+    "mysql": "sha256:77f16659c1292812cabe673478e558c1e57a7df5710c232d825e49faa15e7b40",
+    "postgresql": "sha256:e195b2889efd80e5363ad9b296371b77f87b2e0d9667f37041a75a7a5b3e9698"
+  },
+  "image_tags": {
+    "mysql": "mysql:8.0.35",
+    "postgresql": "postgres:15"
+  },
+  "network": "none",
+  "host_ports": [],
+  "production_database_connected": false,
+  "schema_fixture": "minimal contract, not an export of platform DDL",
+  "containers_removed": true,
+  "limitations": [
+    "real platform schema/constraints and production migration not exercised",
+    "multi-operator concurrent registration not tested",
+    "rollback requires before-snapshot proof of newly inserted rows"
+  ],
+  "baseline_commit": "50089b1dc18e5e22f04291b25dcf7e869ed7371e",
+  "original_init_sha256": "127b4834e601a754b5dba68b944bd314e7a2197a70ad5e3a8f10ef290e63562d",
+  "sql_sha256": {
+    "database/mysql/register-s25m4.sql": "aa8ba5edfd7dbad89d038e37bc444643312ac93ce8640a36d59f460071f4a381",
+    "database/mysql/register-s25m400.sql": "d8936ea5b16c4c70e3e0bbcdd53f8b05efa6b4af1e527a1bf4d99399b1cc3277",
+    "database/mysql/register-s25m400s.sql": "dc8e8871710982b1efa73214977c84744d0f02737d3ecf3373b1024d9bd79804",
+    "database/mysql/rollback/s25m4.sql": "cc4b2f9506a03346849908ec5ddbb100b8b96412cf5f8eb968509b3a2cda4207",
+    "database/mysql/rollback/s25m400.sql": "e0f824ccc68ebb3f54d6c0487ccfb7d436b6622474996d76cccce8213944b1c3",
+    "database/mysql/rollback/s25m400s.sql": "50c22f2deffc92fd3c2cdcfe4f35a63160b4bbbb1fd641763589fb4a04f4decf",
+    "database/mysql/schema-audit.sql": "e542537bbc311b2f68c22a35c213ce66f5f5454ce980eb2508a7a5a715758619",
+    "database/mysql/verify.sql": "5d42059e35d26028572ecf6228fe3a0c05aefad601e2abcf5ab519c2d1ba5e47",
+    "database/postgresql/register-s25m4.sql": "009a8771b1996945a457681a57acbed39e9c64dec9b398be646751c075b345aa",
+    "database/postgresql/register-s25m400.sql": "cfa87c1e25aec6a0d6e3f43d32bef06a2265d0a39731c8e118c1e3e5d1ae894a",
+    "database/postgresql/register-s25m400s.sql": "708c5dd9b64cb276579ea26ffea00461cc40551eb491bada7297ccd872743d2c",
+    "database/postgresql/rollback/s25m4.sql": "b012fe2fa2a00221931cd1b70eb2bed96c5f89a94523bbfd96789fb214611654",
+    "database/postgresql/rollback/s25m400.sql": "4b64b59517d9bc9b490c2b91cc25ed2e60a5fc90669df284565385b506a53971",
+    "database/postgresql/rollback/s25m400s.sql": "4b45c2265fb7935b63ad3c3be1cde93045e0c0fb2d6efa6b0c62b548cadb7b58",
+    "database/postgresql/verify.sql": "ea4412d6243b335872f0231340293c9b12bbed71e239ddab5d8bdc8ec79e3c1f"
+  }
+}

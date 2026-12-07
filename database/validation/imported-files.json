@@ -1,0 +1,152 @@
+[
+  {
+    "path": "database/mysql/register-s25m400s.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/register-s25m400s.sql",
+    "sha256": "dc8e8871710982b1efa73214977c84744d0f02737d3ecf3373b1024d9bd79804",
+    "content_changed": true,
+    "source_sha256": "6569580a33cf866294ddb3bcf76ee43d14ddeaac4b115b970230f2ed01bbaec6",
+    "change_kind": "comment_only",
+    "change_reason": "Remove historical site and instance labels; SQL statements unchanged."
+  },
+  {
+    "path": "database/mysql/register-s25m400.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/register-s25m400.sql",
+    "sha256": "d8936ea5b16c4c70e3e0bbcdd53f8b05efa6b4af1e527a1bf4d99399b1cc3277",
+    "content_changed": true,
+    "source_sha256": "bf5d4b36cacdc5733a7d2714cbd834743c9b708dc9259dd23bb83f2fc07dc005",
+    "change_kind": "comment_only",
+    "change_reason": "Remove historical site and instance labels; SQL statements unchanged."
+  },
+  {
+    "path": "database/mysql/verify.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/verify.sql",
+    "sha256": "5d42059e35d26028572ecf6228fe3a0c05aefad601e2abcf5ab519c2d1ba5e47",
+    "content_changed": false,
+    "source_sha256": "5d42059e35d26028572ecf6228fe3a0c05aefad601e2abcf5ab519c2d1ba5e47",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/mysql/register-s25m4.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/register-s25m4.sql",
+    "sha256": "aa8ba5edfd7dbad89d038e37bc444643312ac93ce8640a36d59f460071f4a381",
+    "content_changed": true,
+    "source_sha256": "a123da79fef11e3eab2475fc54a086b28b22fac68e0088d174b07f22df4543df",
+    "change_kind": "comment_only",
+    "change_reason": "Remove historical site and instance labels; SQL statements unchanged."
+  },
+  {
+    "path": "database/mysql/rollback/s25m4.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/rollback/s25m4.sql",
+    "sha256": "cc4b2f9506a03346849908ec5ddbb100b8b96412cf5f8eb968509b3a2cda4207",
+    "content_changed": false,
+    "source_sha256": "cc4b2f9506a03346849908ec5ddbb100b8b96412cf5f8eb968509b3a2cda4207",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/mysql/rollback/s25m400s.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/rollback/s25m400s.sql",
+    "sha256": "50c22f2deffc92fd3c2cdcfe4f35a63160b4bbbb1fd641763589fb4a04f4decf",
+    "content_changed": false,
+    "source_sha256": "50c22f2deffc92fd3c2cdcfe4f35a63160b4bbbb1fd641763589fb4a04f4decf",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/mysql/rollback/s25m400.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/mysql/rollback/s25m400.sql",
+    "sha256": "e0f824ccc68ebb3f54d6c0487ccfb7d436b6622474996d76cccce8213944b1c3",
+    "content_changed": false,
+    "source_sha256": "e0f824ccc68ebb3f54d6c0487ccfb7d436b6622474996d76cccce8213944b1c3",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/postgresql/register-s25m400s.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/register-s25m400s.sql",
+    "sha256": "708c5dd9b64cb276579ea26ffea00461cc40551eb491bada7297ccd872743d2c",
+    "content_changed": true,
+    "source_sha256": "b9320ee059757e845da97d5ff290781a908cfd4fddb5874d373bb0d93351533c",
+    "change_kind": "comment_only",
+    "change_reason": "Remove historical site and instance labels; SQL statements unchanged."
+  },
+  {
+    "path": "database/postgresql/register-s25m400.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/register-s25m400.sql",
+    "sha256": "cfa87c1e25aec6a0d6e3f43d32bef06a2265d0a39731c8e118c1e3e5d1ae894a",
+    "content_changed": true,
+    "source_sha256": "084743af151f21bf86579e9d808f32d64afb0c8a051b5bd6f2e4066390448a63",
+    "change_kind": "comment_only",
+    "change_reason": "Remove historical site and instance labels; SQL statements unchanged."
+  },
+  {
+    "path": "database/postgresql/verify.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/verify.sql",
+    "sha256": "ea4412d6243b335872f0231340293c9b12bbed71e239ddab5d8bdc8ec79e3c1f",
+    "content_changed": false,
+    "source_sha256": "ea4412d6243b335872f0231340293c9b12bbed71e239ddab5d8bdc8ec79e3c1f",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/postgresql/register-s25m4.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/register-s25m4.sql",
+    "sha256": "009a8771b1996945a457681a57acbed39e9c64dec9b398be646751c075b345aa",
+    "content_changed": true,
+    "source_sha256": "862563d49f3bd4c44e9e2bfd19ad45743ab8b43c0a6079b2c9ff1003e952f0e3",
+    "change_kind": "comment_only",
+    "change_reason": "Remove historical site and instance labels; SQL statements unchanged."
+  },
+  {
+    "path": "database/postgresql/rollback/s25m4.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/rollback/s25m4.sql",
+    "sha256": "b012fe2fa2a00221931cd1b70eb2bed96c5f89a94523bbfd96789fb214611654",
+    "content_changed": false,
+    "source_sha256": "b012fe2fa2a00221931cd1b70eb2bed96c5f89a94523bbfd96789fb214611654",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/postgresql/rollback/s25m400s.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/rollback/s25m400s.sql",
+    "sha256": "4b45c2265fb7935b63ad3c3be1cde93045e0c0fb2d6efa6b0c62b548cadb7b58",
+    "content_changed": false,
+    "source_sha256": "4b45c2265fb7935b63ad3c3be1cde93045e0c0fb2d6efa6b0c62b548cadb7b58",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/postgresql/rollback/s25m400.sql",
+    "source_commit": "bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+    "source_path": "database/postgresql/rollback/s25m400.sql",
+    "sha256": "4b64b59517d9bc9b490c2b91cc25ed2e60a5fc90669df284565385b506a53971",
+    "content_changed": false,
+    "source_sha256": "4b64b59517d9bc9b490c2b91cc25ed2e60a5fc90669df284565385b506a53971",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  },
+  {
+    "path": "database/mysql/schema-audit.sql",
+    "source_commit": "9961d04",
+    "source_path": "database/mysql/schema-audit.sql",
+    "sha256": "e542537bbc311b2f68c22a35c213ce66f5f5454ce980eb2508a7a5a715758619",
+    "content_changed": false,
+    "source_sha256": "e542537bbc311b2f68c22a35c213ce66f5f5454ce980eb2508a7a5a715758619",
+    "change_kind": "unchanged",
+    "change_reason": "Preserve reviewed SQL bytes."
+  }
+]
