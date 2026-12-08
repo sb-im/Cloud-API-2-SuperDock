@@ -1,4 +1,10 @@
-"""Read-only validation of this database review package; no network/database access."""
+"""Read-only validation of this package; no network/database access.
+
+Some ledgers cite source commits that exist only in an internal repository. When
+such a commit is absent from this clone, the byte comparison against it is
+reported as SKIP and every other check still runs. Pass --require-sources in a
+repository that holds those commits to make an absent commit a failure.
+"""
 from pathlib import Path
 import hashlib
 import json
@@ -20,6 +26,22 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+REQUIRE_SOURCES = "--require-sources" in sys.argv[1:]
+SKIPPED = {}
+
+
+def source_bytes(commit, path, what):
+    """Return a cited source file, or None when its commit is not in this clone."""
+    present = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", commit + "^{commit}"],
+                             stderr=subprocess.DEVNULL).returncode == 0
+    if not present:
+        assert not REQUIRE_SOURCES, f"Source commit is not in this repository: {commit}"
+        SKIPPED[what] = SKIPPED.get(what, 0) + 1
+        return None
+    # A present commit must contain the cited path; that is still a hard failure.
+    return git("show", commit + ":" + path)
+
+
 def main():
     # Preserve the immutable baseline and explicitly audit each intended change.
     manifest_path = ROOT / "docs/backend/audit-result.json"
@@ -35,9 +57,13 @@ def main():
             assert entry["reason"] and (ROOT / entry["documentation"]).is_file()
             source_path = entry.get("source_path", entry["path"])
             assert not Path(source_path).is_absolute() and ".." not in Path(source_path).parts
-            source = git("show", entry["source_commit"] + ":" + source_path)
-            assert hashlib.sha256(source).hexdigest() == entry["source_sha256"]
-            assert entry["source_content_changed"] == (source != (ROOT / entry["path"]).read_bytes())
+            source = source_bytes(entry["source_commit"], source_path, "frontend source bytes")
+            if source is None:
+                # Ledger self-consistency only; current_sha256 is checked against the file below.
+                assert entry["source_content_changed"] == (entry["source_sha256"] != entry["current_sha256"])
+            else:
+                assert hashlib.sha256(source).hexdigest() == entry["source_sha256"]
+                assert entry["source_content_changed"] == (source != (ROOT / entry["path"]).read_bytes())
         declared_changes.extend(frontend["changes"])
     changes = {entry["path"]: entry for entry in declared_changes}
     assert len(changes) == len(declared_changes), "Duplicate source changes"
@@ -74,23 +100,29 @@ def main():
         assert hashlib.sha256(git("show", ":" + name)).hexdigest() == entry["current_sha256"], f"Staged bytes differ: {name}"
     print(f"PASS {len(originals)} baseline files and {len(changes)} documented source changes: contents, modes and index")
     if (ROOT / "cockpit/source-changes.json").exists():
-        subprocess.run([sys.executable, str(ROOT / "tools/verify-cockpit.py")], check=True)
+        subprocess.run([sys.executable, str(ROOT / "tools/verify-cockpit.py"),
+                        *(["--require-sources"] if REQUIRE_SOURCES else [])], check=True)
 
     entries = json.loads((ROOT / "database/validation/imported-files.json").read_text())
     for entry in entries:
-        source = git("show", entry["source_commit"] + ":" + entry["source_path"])
-        assert hashlib.sha256(source).hexdigest() == entry["source_sha256"], entry["path"]
+        source = source_bytes(entry["source_commit"], entry["source_path"],
+                              "SQL source bytes (and the comment-only comparison for edited files)")
         current = (ROOT / entry["path"]).read_bytes()
         assert digest(ROOT / entry["path"]) == entry["sha256"], entry["path"]
-        assert entry["content_changed"] == (source != current), entry["path"]
+        if source is None:
+            assert entry["content_changed"] == (entry["source_sha256"] != entry["sha256"]), entry["path"]
+        else:
+            assert hashlib.sha256(source).hexdigest() == entry["source_sha256"], entry["path"]
+            assert entry["content_changed"] == (source != current), entry["path"]
         if entry["content_changed"]:
             assert entry["change_kind"] == "comment_only" and entry["change_reason"]
             statements = lambda data: b"\n".join(line for line in data.splitlines() if not line.strip().startswith(b"--"))
-            assert statements(source) == statements(current), "SQL behavior changed without review: " + entry["path"]
+            if source is not None:
+                assert statements(source) == statements(current), "SQL behavior changed without review: " + entry["path"]
         else:
             assert entry["change_kind"] == "unchanged"
     assert {e["path"] for e in entries} == {str(p.relative_to(ROOT)) for p in (ROOT / "database").rglob("*.sql")}, "Unlisted SQL"
-    print(f"PASS {len(entries)} imported SQL hashes")
+    print(f"PASS {len(entries)} SQL files match their recorded hashes")
     comparison = json.loads((ROOT / "database/validation/persistence-comparison.json").read_text())
     assert comparison["baseline_commit"] == BASELINE
     for entry in comparison["files"]:
@@ -103,8 +135,9 @@ def main():
     assert {p.name for p in mapping_dir.glob("*.json")} == {name + ".json" for name in models}
     for model, key in models.items():
         path = mapping_dir / (model + ".json")
-        source = git("show", "bca6b4f490e64ad5337ccbd76a3276154b8090b9:backend/config/tas-mapping/" + path.name)
-        assert path.read_bytes() == source, "TAS source changed: " + model
+        source = source_bytes("bca6b4f490e64ad5337ccbd76a3276154b8090b9",
+                              "backend/config/tas-mapping/" + path.name, "TAS mapping source bytes")
+        assert source is None or path.read_bytes() == source, "TAS source changed: " + model
         assert json.loads(path.read_text()) == {"device_model_key_map": {key: model}, "device_type_map": {key: key}}, model
         for engine in ["mysql", "postgresql"]:
             sql = (ROOT / "database" / engine / ("register-" + model + ".sql")).read_text()
@@ -115,7 +148,7 @@ def main():
     frontend_reader = ROOT / "devkit/skeleton/web/src/api/dockDevices.ts"
     if frontend_reader.exists():
         assert set(re.findall(r"3-881[0-9]+-0", frontend_reader.read_text())) == set(models.values())
-    print("PASS 3 TAS mappings: original bytes, exact fields, SQL/backend/frontend model alignment")
+    print("PASS 3 TAS mappings: exact fields, SQL/backend/frontend model alignment")
 
     markdown = [ROOT / name for name in ["README.md", "AGENTS.md", "CLAUDE.md"]]
     markdown += sorted((ROOT / "database").rglob("*.md"))
@@ -152,6 +185,9 @@ def main():
     for name, expected in result["sql_sha256"].items():
         assert digest(ROOT / name) == expected, f"SQL changed since isolated verification: {name}"
     print("PASS isolated result: 18 checks, matching SQL/DDL and cleanup recorded")
+    for what, count in SKIPPED.items():
+        print(f"SKIP {count} comparisons not rechecked: {what}. "
+              "The cited source commits are internal and not in this repository.")
 
 
 if __name__ == "__main__":

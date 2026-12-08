@@ -1,9 +1,18 @@
-"""Verify staged static overlay sources and provenance; no external services."""
+"""Verify staged static overlay sources and provenance; no external services.
+
+Cited source commits may exist only in an internal repository. An absent commit is
+reported as SKIP; --require-sources makes it a failure instead.
+"""
 from pathlib import Path
-import hashlib, json, subprocess
+import hashlib, json, subprocess, sys
 ROOT = Path(__file__).resolve().parents[1]
 def git(*args): return subprocess.check_output(['git', '-C', str(ROOT), *args])
 def sha(data): return hashlib.sha256(data).hexdigest()
+def has_commit(commit):
+    return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', commit + '^{commit}'],
+                          stderr=subprocess.DEVNULL).returncode == 0
+require_sources = '--require-sources' in sys.argv[1:]
+skipped = 0
 ledger_path = 'cockpit/source-changes.json'
 ledger = json.loads((ROOT / ledger_path).read_text())
 assert git('show', ':' + ledger_path) == (ROOT / ledger_path).read_bytes(), 'Stage current cockpit ledger'
@@ -20,8 +29,14 @@ for name, entry in entries.items():
     current = path.read_bytes()
     assert sha(current) == entry['sha256'] and current == git('show', ':' + name), name
     if entry.get('source_commit'):
-        old = git('show', entry['source_commit'] + ':' + entry['source_path'])
-        assert sha(old) == entry['source_sha256'] and (old != current) == entry['source_content_changed'], name
+        if has_commit(entry['source_commit']):
+            old = git('show', entry['source_commit'] + ':' + entry['source_path'])
+            assert sha(old) == entry['source_sha256'] and (old != current) == entry['source_content_changed'], name
+        else:
+            assert not require_sources, 'Source commit is not in this repository: ' + entry['source_commit']
+            # Ledger self-consistency only: the source bytes cannot be read here.
+            assert (entry['source_sha256'] != entry['sha256']) == entry['source_content_changed'], name
+            skipped += 1
     else:
         assert entry['origin'] == 'new-review-work', name
 manifest = json.loads((ROOT / 'cockpit/manifest.json').read_text())
@@ -30,4 +45,7 @@ assert len(manifest['stages']) == len(set(manifest['stages']))
 for name in manifest['stages']:
     assert Path(name).name == name and name.endswith('.py')
     assert 'cockpit/patches/' + name in entries
-print('PASS', len(entries), 'cockpit/helper sources, staged hashes, provenance and baseline')
+print('PASS', len(entries), 'cockpit/helper sources: staged hashes, ledger and baseline')
+if skipped:
+    print('SKIP', skipped, 'comparisons not rechecked: cockpit source bytes.',
+          'The cited source commits are internal and not in this repository.')

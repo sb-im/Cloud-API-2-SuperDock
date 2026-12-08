@@ -1,6 +1,6 @@
 # 驾驶舱静态补丁
 
-与管理Vue源码分开构建，输出是原厂驾驶舱的增量覆盖，不是完整PaaS发行包。基线取自已审核旧交付bca6b4f中的未加辅助阶段补丁版本，SHA由manifest固定；不从运行服务下载，也不反编译SDK。依序执行patches中明确登记的补丁，基线不匹配立即停止。
+与管理Vue源码分开构建，输出是原厂驾驶舱的增量覆盖，不是完整PaaS发行包。基线取自内部旧交付中未加辅助阶段补丁的版本（来源提交只记录在manifest.json，不在本仓库，见[内部来源](../docs/README.md#内部来源外部无法核对)），SHA由manifest固定；不从运行服务下载，也不反编译SDK。依序执行patches中明确登记的补丁，基线不匹配立即停止。
 
 运行 `python3 tools/build-cockpit.py`，输出到忽略的cockpit/dist。默认同源资源前缀/superdock，可用--asset-path修改；必须与管理端FH2_COCKPIT_ASSET_PATH一致。构建工具无发布、设备控制和联网行为。输出checksums只描述本次覆盖文件，不证明其余SDK资源齐全。
 

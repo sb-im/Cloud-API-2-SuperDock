@@ -2,7 +2,7 @@
 
 本分支 `feature/superdock-v1.1.0` 直接从原始 `baseline/original-skeleton-v1.1.0`（`50089b1`）建立，在官方目录内按功能增量修改。原始分支保持不变。
 
-已完成任务冲突计算修复，已完成可选的后端任务机场补查与相关验证；详见[后端进度](docs/backend/README.md)。数据库配套见[database入口](database/readme.md)，TAS与后端的衔接见[实施顺序](deploy/INTEGRATION.md)，前端已完成设备发现、驾驶舱入口/缓存与任务地图定位/预览，详细状态见[前端索引](docs/frontend/README.md)，机场镜位前端及独立驾驶舱FPV/双路/辅助阶段/TTS已按所选范围迁入；部署依赖和真实设备验收仍待完成。其余功能待逐项迁入。参见 [迁移清单与当前状态](docs/README.md) 和 [第一笔修改说明](docs/backend/01-task-conflicts.md)。
+已完成任务冲突计算修复，已完成可选的后端任务机场补查与相关验证；详见[后端进度](docs/backend/README.md)。数据库配套见[database入口](database/readme.md)，第一次接触先读[数据库入门说明](database/GUIDE.md)，TAS与后端的衔接见[实施顺序](deploy/INTEGRATION.md)，前端已完成设备发现、驾驶舱入口/缓存与任务地图定位/预览，详细状态见[前端索引](docs/frontend/README.md)，机场镜位前端及独立驾驶舱FPV/双路/辅助阶段/TTS已按所选范围迁入；部署依赖和真实设备验收仍待完成。其余功能待逐项迁入。参见 [迁移清单与当前状态](docs/README.md) 和 [第一笔修改说明](docs/backend/01-task-conflicts.md)。
 
 下面的来源、文件数和 tree 哈希描述原始基线，不代表修改后的 HEAD。
 
@@ -61,4 +61,6 @@ SDK jar 的 SHA256 与 `devkit/libs/README.md` 中官方给出的值一致：
 
 ## 相关分支
 
-v1.0.0（提交 `79c6cc3`）以同样方式保存在分支 `baseline/original-skeleton-full`。该分支在本分支推送时只存在于本地，未推送到远端。
+官方 v1.0.0（官方提交 `79c6cc3`）没有保存在本仓库的远端；需要时可按同样方式从官方仓库导出。
+
+各项说明中提到的“旧交付”“旧审核分支”是内部早期版本，不在本仓库，见[内部来源](docs/README.md#内部来源外部无法核对)。

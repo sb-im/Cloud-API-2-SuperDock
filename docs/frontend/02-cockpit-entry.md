@@ -10,7 +10,7 @@ v1.1.0 的 CockpitView 直接初始化统一 FH2 SDK，不先读取机场和关�
 
 ## 实现与来源
 
-功能参考旧审核提交 bc65567，逐文件来源和原版 blob 见 [source-changes.json](source-changes.json)。本次重新核对 v1.1.0 的鉴权、设备接口、初始化和路由生命周期，没有整体合并旧分支。
+功能参考内部旧审核，逐文件来源和原版 blob 见 [source-changes.json](source-changes.json)。本次重新核对 v1.1.0 的鉴权、设备接口、初始化和路由生命周期，没有整体合并旧分支。
 
 - src/utils/superdockCockpit.ts：精确匹配唯一机场记录、读取关联飞机；拒绝跨源入口和重定向，8秒请求期限，取消后不使用迟到结果。失败可重试，不缓存机型决定。
 - src/views/CockpitView.vue：型号查询完成后才初始化；切换/卸载取消旧请求，并忽略旧初始化及 mounted 事件。保留上一批设备发现逻辑。

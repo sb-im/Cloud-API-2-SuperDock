@@ -53,7 +53,7 @@
 
 ## 来源与本轮校验
 
-三个JSON逐字节取自本仓库已有提交`bca6b4f490e64ad5337ccbd76a3276154b8090b9`的`backend/config/tas-mapping/`同名文件，未复制生产配置。迁入时核对精确字段和值及SHA256一致；未执行TAS加载、服务重启或设备联调。
+三个JSON取自内部旧交付的`backend/config/tas-mapping/`同名文件，未复制生产配置。该来源提交不在本仓库，“逐字节相同”在这里无法复核；迁入时核对过精确字段和值及SHA256一致，本仓库的校验脚本只复核精确字段和型号对应关系；未执行TAS加载、服务重启或设备联调。
 
 | 文件 | SHA256 |
 |---|---|
@@ -67,4 +67,4 @@
 
 数据库目录、这三份TAS片段与SuperDockTaskAirports的支持型号集合一致。后端补查仍默认关闭，需要时按[后端接入](../../docs/backend/03-task-query-integration.md)启用；映射不会自动打开它。整体顺序及验收表见[配套实施顺序](../INTEGRATION.md)。
 
-当前 `python3 database/validation/verify-package.py` 同时校验三份JSON与原始来源逐字节一致、两个字典的精确字段和值，以及两引擎SQL和后端读取器的型号集合；属于静态配套验证，不是TAS进程加载验证。
+当前 `python3 database/validation/verify-package.py` 校验两个字典的精确字段和值（来源提交存在时另校验三份JSON与原始来源逐字节一致），以及两引擎SQL和后端读取器的型号集合；属于静态配套验证，不是TAS进程加载验证。

@@ -2,7 +2,7 @@
 
 ## 原版与迁移决策
 
-原版 SdkFlightTaskQueryService 从 DeviceQueryService 过滤网关，缓存30秒，再调用原 FlightTaskModule 查询任务。旧审核分支70e8989无条件注入拓扑补查：这会使普通 SDK 部署也要求额外 HTTP 认证和接口可用，与 v1.1.0 中认证头可选的约定不一致。
+原版 SdkFlightTaskQueryService 从 DeviceQueryService 过滤网关，缓存30秒，再调用原 FlightTaskModule 查询任务。内部旧审核分支无条件注入拓扑补查：这会使普通 SDK 部署也要求额外 HTTP 认证和接口可用，与 v1.1.0 中认证头可选的约定不一致。
 
 本次保留补查能力，新增显式开关；默认不启用，维持原版设备发现。只在 sdk 模式且明确启用时创建 SuperDockTaskAirports。没有引入独立鉴权服务，也没有修改 SDK/JNI、账号体系或任务下发协议。
 

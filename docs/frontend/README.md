@@ -1,6 +1,6 @@
 # 前端逐项迁移
 
-以原始v1.1.0 / 50089b1为基础，修改devkit/skeleton/web；不使用根frontend遗留目录作为主源码。每项单独审计、测试并本地提交。
+以原始v1.1.0 / 50089b1为基础，修改devkit/skeleton/web；不使用根frontend遗留目录作为主源码。每项单独审计、测试并提交。各项说明中“内部旧审核”“旧交付”的含义见[内部来源](../README.md#内部来源外部无法核对)。
 
 | 顺序 | 内容 | 状态 |
 |---|---|---|
@@ -24,4 +24,4 @@
 
 [返回总清单](../README.md)
 
-本次用户选定的3/4/5/6范围已逐项本地提交，实际检查汇总见[selected-steps-result.json](selected-steps-result.json)。地图剩余修复、双语和PSDK新增兼容任务没有混入本轮。
+本次用户选定的3/4/5/6范围已逐项提交，实际检查汇总见[selected-steps-result.json](selected-steps-result.json)。地图剩余修复、双语和PSDK新增兼容任务没有混入本轮。

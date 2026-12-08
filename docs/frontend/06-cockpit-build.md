@@ -2,13 +2,13 @@
 
 2026-12-08，Asia/Hong_Kong。用户选定方案第4项。管理Vue仍基于v1.1.0；驾驶舱静态脚本是独立归档，不冒称官方v1.1.0原始源码。
 
-参考301be53的固定主脚本/入口及70e8989的构建加固：主脚本SHA由manifest锁定，适配器参考档案标记uranus-fe:4173880，外部vendor另固定完整SHA；这些描述静态依赖身份，不证明已与当前API2运行环境兼容。v1.1.0接口、真实播放和设备验收仍待执行。
+参考内部旧审核的固定主脚本/入口及构建加固：主脚本SHA由manifest锁定，适配器参考档案标记uranus-fe:4173880，外部vendor另固定完整SHA；这些描述静态依赖身份，不证明已与当前API2运行环境兼容。v1.1.0接口、真实播放和设备验收仍待执行。
 
 构建依序执行精确匹配补丁并核对最终脚本哈希；路径仅接受通用同源绝对路径，默认/superdock，与管理端FH2_COCKPIT_ASSET_PATH一致。拒绝输出目录软链，清理上次覆盖产物，生成版本化入口及checksums。没有下载资源、现场连接、发布或设备动作。
 
 ## 文件及交付边界
 
-cockpit/base保存固定脚本与去现场化入口；patches逐项增加补丁；vendor保存补丁所需库及许可证；manifest记录基线/最终哈希和顺序。tools/build-cockpit.py构建，tools/verify-cockpit.py和cockpit/source-changes.json检查源码/测试/工具的实际Git来源、当前与暂存哈希，纳入总包校验。
+cockpit/base保存固定脚本与去现场化入口；patches逐项增加补丁；vendor保存补丁所需库及许可证；manifest记录基线/最终哈希和顺序。tools/build-cockpit.py构建，tools/verify-cockpit.py和cockpit/source-changes.json检查源码/测试/工具的来源清单、当前与暂存哈希（来源提交不在本仓库时，与来源的逐字节比对输出SKIP），纳入总包校验。
 
 **这是覆盖包，不是完整PaaS发行包。** 目标环境还要供应匹配的paas.js、入口引用的lib-vue/lib-router/lib-axios/lib-polyfill/2475公共JS及CSS、favicon、解码器/wasm/Cesium等间接依赖，以及同源API/通知和业务资源代理。当前骨架nginx没有自动发布该资源目录。不能只部署覆盖文件就声称可运行；不恢复独立鉴权桥。
 

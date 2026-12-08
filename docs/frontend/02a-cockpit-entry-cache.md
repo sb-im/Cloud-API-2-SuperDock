@@ -6,7 +6,7 @@
 
 v1.1.0 没有针对可变驾驶舱 HTML 入口的缓存控制；发布新的入口后，整页刷新仍可能取到浏览器缓存的旧 HTML。本项只处理浏览器 fetch 链路，不替代服务端/CDN缓存策略或资源版本管理。
 
-旧审核18161e9有 public/cockpit-entry-freshness.js 和 cockpit/tests/cache.cjs，但前者只读取 window.__FH_CONFIG__，无法使用仅来自 Vite 构建变量的自定义路径，且尾斜杠处理与应用配置不一致。因此没有原样拷贝静态脚本或整体 index.html，而是迁成 TypeScript 工具，在 useFH2Config 解析、规范化资源地址后安装，早于 paas.js 加载。
+内部旧审核有 public/cockpit-entry-freshness.js 和 cockpit/tests/cache.cjs，但前者只读取 window.__FH_CONFIG__，无法使用仅来自 Vite 构建变量的自定义路径，且尾斜杠处理与应用配置不一致。因此没有原样拷贝静态脚本或整体 index.html，而是迁成 TypeScript 工具，在 useFH2Config 解析、规范化资源地址后安装，早于 paas.js 加载。
 
 ## 行为与文件
 
